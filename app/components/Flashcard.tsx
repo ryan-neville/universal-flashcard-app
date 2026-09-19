@@ -259,7 +259,11 @@ export default function Flashcard({
         <PronunciationKey lang={card.lang} />
       </span>
       {romanizationLine}
-      <span className="mt-3 px-6 text-center text-xl sm:text-2xl font-semibold text-white leading-snug">
+      <span
+        className={`mt-3 px-6 text-center font-semibold text-white leading-snug ${
+          card.english.length > 36 ? "text-base sm:text-lg" : "text-xl sm:text-2xl"
+        }`}
+      >
         {card.english}
       </span>
       {card.detail && (

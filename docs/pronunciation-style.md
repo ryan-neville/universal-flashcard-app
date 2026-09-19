@@ -34,14 +34,46 @@ The `ja` pack keeps the Hepburn romaji the app always used, since it is already 
 - A doubled consonant (`kk pp tt ss`) is a tiny pause before it. `n'` splits *n* from a following vowel (`Kin'en`).
 - Macrons are not used (`ou`, not `ō`), so the character-set check passes.
 
-## Languages still to come
+## Spanish (`es`)
 
-Sections for Spanish (Latin American), Italian, Portuguese (Brazilian), Arabic (Modern Standard) and Mandarin will be added here with their packs. The illustrative examples from the feature spec, which the packs may refine:
+Latin American Spanish (es-MX), polite *usted* form.
 
-| Language | Native | Pronunciation | Notes |
-|---|---|---|---|
-| Spanish | Gracias | `GRAH-syahs` | Latin American *c/z* is *s* |
-| Italian | Grazie | `GRAHT-syeh` | |
-| Portuguese | Obrigado | `oh-bree-GAH-doo` | Brazilian |
-| Arabic | شكرا | `SHOO-kran` | `kh` = Scottish *loch* |
-| Mandarin | 你好 | `nee-HOW` | pinyin `nǐ hǎo` shown as a second line |
+- **Stress:** the stressed syllable of every word of two or more syllables, in capitals: `GRAH-syahs`, `pohr fah-BOHR`. Small function words (articles, prepositions, *me*, *de*) are left in lowercase; a one-syllable content word (a number, *sí*) is capitalised.
+- `s` is used for *c* before e/i and for *z*, as in Latin America: `GRAH-syahs`, not the Spain *th*. `kh` is *j* and *g* before e/i. `y` is *ll* and *y*. `ny` is *ñ*. `rr` is the rolled r; `b` is both *b* and *v*. *H* is silent and never written.
+- `eye`, `ow` and `oy` are the diphthongs *ai/ay*, *au* and *oy*: `eye`, `ow-toh-BOOS`, `soy`.
+- Vowels are short and pure: `ah eh ee oh oo`.
+
+## Italian (`it`)
+
+Italian (it-IT), polite *Lei* form.
+
+- **Stress:** as for Spanish, the stressed syllable of every word of two or more syllables, in capitals.
+- A doubled consonant is written doubled, because Italian holds it: `BEER-rah`, `KOHS-tah`.
+- `ch` is *c* before e/i (`CHEH-nah`), `j` is *g* before e/i, `sh` is *sc* before e/i, `ny` is *gn*, `ly` is *gli*. `ts` / `dz` is *z*: `GRAHT-syeh`. *H* is silent and never written.
+
+## Portuguese (`pt`)
+
+Brazilian Portuguese (pt-BR), polite forms ("o senhor / a senhora", or the verb alone).
+
+- **Stress:** as for Spanish.
+- Nasal vowels are written `own` (*ão*), `ayn` (*em*), `een` (*im*), `ohn` (*on*), `oom` (*um*): let the sound go through your nose and barely say the n.
+- Brazilian final unstressed *-o* is `oo`, final *-e* is `ee`, and *d* / *t* before an "ee" sound become `j` / `ch`: `jee` (*de*), `KEHN-chee` (*quente*).
+- `h` is the initial *r* and *rr* (`heh-ZEHR-vah`); a final *l* is `oo` (`ohs-pee-TOW`); `zh` is *j* and *g* before e/i; `ly` is *lh*; `ny` is *nh*; `sh` is *x* and *ch*. `eye`/`y` is *ai*: `mice` for *mais*, `vye` for *vai*.
+
+## Arabic (`ar`)
+
+Modern Standard Arabic, without vowel marks in the script. The masculine form is the card; the feminine is in `detail` where it differs. Numbers show the Eastern Arabic numeral in `detail`.
+
+- **Stress:** the stressed syllable of every word of two or more syllables, in capitals.
+- **Vowels:** short `a i u` (as in *cat, sit, put*) and long `ah ee oo`. This is why *shukran* is written `SHUK-ran`, so a search for "shukran" finds it. Diphthongs are `ay` and `aw`.
+- **Consonants with no English letter:** `kh` (خ, "loch"), `gh` (غ, a gargled r), `hh` (ح, a breathy h from the throat), `'` (ع, and the hamza), `q` (ق, a deep k), `dh` (ذ, "this"), `th` (ث, "think"). The heavy letters ص ض ط ظ are written as plain `s d t dh`.
+- The Arabic text is `dir="rtl"` on the card, in the Phrasebook and in the hidden-cards list. The pronunciation, English and detail lines stay left-to-right, and the `___` blank sits inside the sentence.
+
+## Mandarin (`zh`)
+
+Mainland Mandarin (zh-CN). The card shows Simplified or Traditional, chosen by the script toggle in the menu; both play the same clip. Every card has pinyin with tone marks as a small extra line, because an English respelling cannot express tone.
+
+- **Stress:** Mandarin has tones, not stress, so the **last syllable of the phrase** is capitalised: `nee-HOW`.
+- Pinyin `j q x` (before ee and ew) are `j ch sh`; the "buzzing" syllables *zhi chi shi ri* are `jr chr shr rr`, and *zi ci si* are `dzuh tsuh suh`; pinyin `z` and `c` are `dz` and `ts`.
+- `ew` is *ü*; `uh` is *e*; `un` is *en*; `ung` is *eng*; `ow`, `eye` and `ay` are *ao*, *ai* and *ei*.
+- **Characters group** (`essential-hanzi`, `zhuyin`): the front is a single glyph at display size. The back shows the sound, the pinyin, the English, and the Traditional form when it differs. For Zhuyin the `english` line describes the sound ("b as in boy — unaspirated"), and a spoken example syllable is played instead of the bare symbol.

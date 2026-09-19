@@ -24,3 +24,27 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/*
+ * Card text is tagged with its language (see NativeText), and each script gets a
+ * system font stack chosen by :lang() rather than a shipped webfont. The generic
+ * `sans-serif` at the end of each stack is the fallback, and the `lang` attribute
+ * is what makes the browser pick the right regional glyphs even then (Han
+ * unification draws the same code point differently for each CJK language).
+ * Add a webfont through next/font only if a target browser shows missing glyphs.
+ */
+:lang(ar) {
+  font-family: "Segoe UI", "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic", Tahoma, sans-serif;
+}
+
+:lang(zh-Hans) {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", "Hiragino Sans GB", sans-serif;
+}
+
+:lang(zh-Hant) {
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Source Han Sans TC", sans-serif;
+}
+
+:lang(ja) {
+  font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans JP", "Source Han Sans JP", sans-serif;
+}

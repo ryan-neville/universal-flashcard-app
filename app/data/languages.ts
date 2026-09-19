@@ -38,7 +38,9 @@ export interface Language {
   reviewed: boolean;
 }
 
-// First entry is the language a first-time visitor lands on.
+// First entry is the language a first-time visitor lands on. Every voice is a
+// neural voice confirmed present in edge-tts, and every rate is -15%, the
+// learner-friendly pace the app has always used.
 export const languages = [
   {
     id: "fr",
@@ -48,6 +50,67 @@ export const languages = [
     dir: "ltr",
     speech: { lang: "fr-FR", match: /^fr([-_]|$)/i },
     tts: { voice: "fr-FR-DeniseNeural", rate: "-15%" },
+    reviewed: false,
+  },
+  {
+    id: "es",
+    name: "Spanish",
+    nativeName: "Español (Latinoamérica)",
+    variant: "Latin American",
+    bcp47: "es-419",
+    dir: "ltr",
+    speech: { lang: "es-MX", match: /^es([-_]|$)/i },
+    tts: { voice: "es-MX-DaliaNeural", rate: "-15%" },
+    reviewed: false,
+  },
+  {
+    id: "it",
+    name: "Italian",
+    nativeName: "Italiano",
+    bcp47: "it",
+    dir: "ltr",
+    speech: { lang: "it-IT", match: /^it([-_]|$)/i },
+    tts: { voice: "it-IT-ElsaNeural", rate: "-15%" },
+    reviewed: false,
+  },
+  {
+    id: "ar",
+    name: "Arabic",
+    nativeName: "العربية",
+    variant: "Modern Standard",
+    bcp47: "ar",
+    dir: "rtl",
+    speech: { lang: "ar-SA", match: /^ar([-_]|$)/i },
+    tts: { voice: "ar-SA-ZariyahNeural", rate: "-15%" },
+    reviewed: false,
+  },
+  {
+    id: "pt",
+    name: "Portuguese",
+    nativeName: "Português (Brasil)",
+    variant: "Brazilian",
+    bcp47: "pt-BR",
+    dir: "ltr",
+    speech: { lang: "pt-BR", match: /^pt([-_]|$)/i },
+    tts: { voice: "pt-BR-FranciscaNeural", rate: "-15%" },
+    reviewed: false,
+  },
+  {
+    id: "zh",
+    name: "Mandarin",
+    nativeName: "中文",
+    variant: "Mainland",
+    bcp47: "zh-Hans",
+    dir: "ltr",
+    // Web Speech engines report Mandarin as "zh-CN", "zh-TW" or, on some
+    // platforms, "cmn-Hans-CN".
+    speech: { lang: "zh-CN", match: /^(zh|cmn)([-_]|$)/i },
+    tts: { voice: "zh-CN-XiaoxiaoNeural", rate: "-15%" },
+    // The voice reads Simplified; the Traditional form of a card shares its clip.
+    scripts: [
+      { id: "hans", label: "Simplified", bcp47: "zh-Hans" },
+      { id: "hant", label: "Traditional", bcp47: "zh-Hant" },
+    ],
     reviewed: false,
   },
   {

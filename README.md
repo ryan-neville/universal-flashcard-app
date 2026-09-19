@@ -1,15 +1,17 @@
 # Universal Flashcards
 
-An interactive flashcard and travel-phrasebook app for learning a handful of phrases in several languages: French and Japanese today, with Spanish, Italian, Portuguese, Arabic and Mandarin planned (see [docs/universal-flashcards-features.md](docs/universal-flashcards-features.md)).
+An interactive flashcard and travel-phrasebook app for learning a handful of phrases in seven languages: French, Spanish (Latin American), Italian, Arabic (Modern Standard), Portuguese (Brazilian), Mandarin (Simplified or Traditional) and Japanese. It is built to [docs/universal-flashcards-features.md](docs/universal-flashcards-features.md).
 
 > **The translations and respellings are Claude-drafted and have not been reviewed by native speakers.** Each language's `reviewed` flag in the registry is `false`. Do not rely on them, especially the Emergencies & Health phrases, for anything that matters.
 
 ## Features
 
-- **One shared catalogue, one pack per language** — about 140 travel concepts (Greetings & Basics, Getting Around, Dining, Shopping, Hotel, Emergencies & Health, Useful Everyday Phrases, Numbers, and Alcoholic and Non-Alcoholic Drinks), translated by a per-language pack, so every language covers the same ground and can be checked mechanically
+- **One shared catalogue, one pack per language** — 143 travel concepts (Greetings & Basics, Getting Around, Dining, Shopping, Hotel, Emergencies & Health, Useful Everyday Phrases, Numbers, and Alcoholic and Non-Alcoholic Drinks), translated by a per-language pack, so every language covers the same ground and can be checked mechanically
 - **Language switcher** in the header of both pages, synced to the URL (`?lang=fr`) with a localStorage fallback
 - **Per-language progress** — deck, position, shuffle order, hidden cards and My List are remembered separately for each language; English-first, playback speed and script are global
-- **English-style pronunciation** under every card ("bohn-ZHOOR"), with a per-language pronunciation key behind a "?" button
+- **English-style pronunciation** under every card ("bohn-ZHOOR"), with a per-language pronunciation key behind a "?" button; Mandarin also shows pinyin with tone marks
+- **Right-to-left Arabic** — text, rows and the `___` blanks lay out correctly right to left, while the pronunciation and English stay left to right
+- **Mandarin scripts and characters** — a Simplified / Traditional toggle that swaps every card instantly (both play the same clip), plus a Characters group with Essential Hanzi (67 signs, numbers and menu characters) and Zhuyin (Bopomofo)
 - **Bundled audio** — every card has a pre-rendered native-voice clip, so pronunciation works in Firefox and on machines with no speech pack installed
 - **Dedicated Phrasebook page** — browse and search a language's sections by English, pronunciation or the language itself; accent-insensitive
 - **My List** — star any card into one persistent per-language list, reorder it by drag-and-drop on the Phrasebook page, and study it directly
@@ -65,7 +67,8 @@ app/
     flashcards.ts       # Card and deck types, and cardKey
     packs/
       types.ts          # Pack shapes and definePack
-      fr.ts, ja.ts      # One pack per language: card id -> text, pronunciation, detail
+      fr.ts, es.ts, it.ts, ar.ts, pt.ts, zh.ts, ja.ts
+                        # One pack per language: card id -> text, pronunciation, detail
       index.ts          # getPack(lang): builds decks, cards and lookups
     audio/
       <lang>.ts         # Generated: card text -> clip stem
@@ -150,7 +153,7 @@ Verifies that every pack covers every catalogue id, has no duplicate text in a d
 
 ### Bundle size
 
-The packs are plain TypeScript imported statically, so rendering and the clip lookup are synchronous and identical on the server and the client. Measured with two packs, gzipped first-load JS is 241.9 KB, against 249.9 KB for the Japanese-only app it grew from. Re-measure after adding packs: if it grows by more than about 100 KB gzipped over that baseline, code-split the packs, and only then.
+The packs are plain TypeScript imported statically, so rendering and the clip lookup are synchronous and identical on the server and the client. Measured with all seven packs and their audio manifests, gzipped first-load JS is 316.9 KB, against 249.9 KB for the Japanese-only app it grew from: 67 KB more, under the roughly 100 KB threshold at which the packs should be code-split, so they are not. Re-measure after adding a language.
 
 ## Scripts
 
