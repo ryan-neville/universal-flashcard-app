@@ -24,10 +24,10 @@
 .DS_Store
 *.pem
 
-# audio generation: intermediates only. The clips under public/audio/ and
-# app/data/audio-manifest.ts are generated but committed — they are what makes
-# pronunciation work in browsers with no Japanese voice.
-/scripts/phrases.json
+# audio generation: intermediates only. The clips under public/audio/<lang>/ and
+# the manifests in app/data/audio/<lang>.ts are generated but committed — they are
+# what makes pronunciation work in browsers with no voice for the language.
+/scripts/phrases/
 /public/audio/**/*.partial
 
 # debug
