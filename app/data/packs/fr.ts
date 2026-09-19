@@ -247,7 +247,11 @@ export const fr = definePack({
     "non-alcoholic-drinks.orange-juice": ["Un jus d'orange", "uhn zhew daw-RAHNZH"],
     "non-alcoholic-drinks.apple-juice": ["Un jus de pomme", "uhn zhew duh PAWM"],
     "non-alcoholic-drinks.soda": ["Un soda", "uhn saw-DAH"],
-    "non-alcoholic-drinks.lemonade": ["Une limonade", "ewn lee-maw-NAHD"],
+    "non-alcoholic-drinks.lemonade": [
+      "Une limonade",
+      "ewn lee-maw-NAHD",
+      "In France this is a fizzy lemon soda; still lemonade is “un citron pressé” (uhn see-trohn preh-SAY)",
+    ],
   },
 
   pronunciationKey: [

@@ -17,7 +17,7 @@ export const it = definePack({
   lang: "it",
   cards: {
     // Greetings & Basics
-    "greetings.hello": ["Buongiorno", "bwohn-JOR-noh", "Casual: “Ciao” (CHOW)"],
+    "greetings.hello": ["Buongiorno", "bwohn-JOHR-noh", "Casual: “Ciao” (CHOW)"],
     "greetings.good-evening": ["Buonasera", "bwoh-nah-SEH-rah"],
     "greetings.good-night": ["Buonanotte", "bwoh-nah-NOHT-teh"],
     "greetings.goodbye": ["Arrivederci", "ahr-ree-veh-DEHR-chee"],
@@ -206,7 +206,7 @@ export const it = definePack({
     "non-alcoholic-drinks.milk": ["Latte", "LAHT-teh"],
     "non-alcoholic-drinks.orange-juice": ["Succo d'arancia", "SOOK-koh dah-RAHN-chah"],
     "non-alcoholic-drinks.apple-juice": ["Succo di mela", "SOOK-koh dee MEH-lah"],
-    "non-alcoholic-drinks.soda": ["Una gassosa", "OO-nah gahs-SOH-zah"],
+    "non-alcoholic-drinks.soda": ["Una bibita gassata", "OO-nah bee-BEE-tah gahs-SAH-tah"],
     "non-alcoholic-drinks.lemonade": ["Una limonata", "OO-nah lee-moh-NAH-tah"],
   },
 

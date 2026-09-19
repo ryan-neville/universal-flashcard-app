@@ -148,6 +148,6 @@ export const audioClips: Readonly<Record<string, string>> = {
   "Latte": "5cf054995329",
   "Succo d'arancia": "2e6eb5a56fd5",
   "Succo di mela": "e294d5e82208",
-  "Una gassosa": "f1e8c4752d3d",
+  "Una bibita gassata": "5ff60b062ae4",
   "Una limonata": "159d4d1ab054",
 };

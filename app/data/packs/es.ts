@@ -245,7 +245,7 @@ export const es = definePack({
     { symbol: "y", meaning: "as in “yes” (ll and y)" },
     { symbol: "s", meaning: "Latin American c and z are always s: GRAH-syahs" },
     { symbol: "b", meaning: "Spanish b and v are the same sound" },
-    { symbol: "eye  ow  oy", meaning: "the vowels of “eye”, “cow” and “boy” (ay/ai, au, oy)" },
+    { symbol: "eye  ow  oy  ay", meaning: "the vowels of “eye”, “cow”, “boy” and “day” (ai, au, oy, ei)" },
     { symbol: "ah  eh  ee  oh  oo", meaning: "short, pure vowels — no glide, unlike English" },
     { symbol: "h", meaning: "Spanish h is silent, so it is never written here" },
   ],

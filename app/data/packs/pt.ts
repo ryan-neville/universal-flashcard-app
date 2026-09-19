@@ -41,7 +41,7 @@ export const pt = definePack({
     "greetings.yes": ["Sim", "SEEN"],
     "greetings.no": ["Não", "NOWN"],
     "greetings.excuse-me": ["Com licença", "kohn lee-SEHN-sah"],
-    "greetings.sorry": ["Desculpe", "dehs-KOOL-pee"],
+    "greetings.sorry": ["Desculpe", "dehs-KOOW-pee"],
     "greetings.please": ["Por favor", "pohr fah-VOHR"],
     "greetings.nice-to-meet-you": ["Prazer", "prah-ZEHR"],
     "greetings.my-name-is": ["Meu nome é ___", "MEH-oo NOH-mee eh ___"],
@@ -236,7 +236,7 @@ export const pt = definePack({
     { symbol: "h", meaning: "Brazilian initial r and rr: RUM = HOON, SOCORRO = soh-KOH-hoo" },
     { symbol: "ly  ny", meaning: "lh is ly as in “million”; nh is ny as in “canyon”" },
     { symbol: "sh", meaning: "as in “ship” (x, and ch)" },
-    { symbol: "-oo (after a vowel)", meaning: "a final l sounds like oo: BRAH-zee-oo" },
+    { symbol: "-oo (after a vowel)", meaning: "l closing a syllable sounds like oo: BRAH-zee-oo, dehs-KOOW-pee" },
     { symbol: "eye  ay  oy", meaning: "the vowels of “eye” (ai, mais = mice), “day” (ei) and “boy” (oi)" },
   ],
 });

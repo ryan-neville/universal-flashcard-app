@@ -10,8 +10,11 @@
 // re-spelled, and — as Japanese has no stress accent — carries no CAPITALS.
 //
 // Wording of every card that existed in the original app is kept exactly, so
-// its pre-rendered clip and a user's saved starred/hidden cards carry over.
-// Claude-drafted for the new cards, NOT native-reviewed.
+// its pre-rendered clip carries over, with one deliberate exception:
+// greetings.dont-speak-language said 分かりません ("I don't understand Japanese
+// much") and now says 話せません ("I can't speak it well"), which is what the
+// English card means. Starred/hidden cards are stored by id, so they are
+// unaffected. Claude-drafted for the new cards, NOT native-reviewed.
 //
 // Row shape: [text, pronunciation, detail?].
 
@@ -38,7 +41,7 @@ export const ja = definePack({
     "greetings.my-name-is": ["私は___です", "Watashi wa ___ desu"],
     "greetings.dont-understand": ["わかりません", "Wakarimasen"],
     "greetings.speak-english": ["英語を話せますか?", "Eigo o hanasemasu ka?"],
-    "greetings.dont-speak-language": ["日本語があまりわかりません", "Nihongo ga amari wakarimasen"],
+    "greetings.dont-speak-language": ["日本語があまり話せません", "Nihongo ga amari hanasemasen"],
     "greetings.how-are-you": ["お元気ですか?", "Ogenki desu ka?"],
 
     // Getting Around
