@@ -10,14 +10,15 @@ import SettingsTransfer from "./SettingsTransfer";
 
 interface Props {
   lang: LangId;
+  onLanguageChange: (lang: LangId) => void;
   mode: Mode;
   onModeChange: (mode: Mode) => void;
+  customCount: number;
   script: string;
   onScriptChange: (script: string) => void;
   onShuffle: () => void;
   onRestart: () => void;
   onClear: () => void;
-  customCount: number;
   englishFirst: boolean;
   onToggleEnglishFirst: () => void;
   hiddenCards: Flashcard[];
@@ -27,8 +28,8 @@ interface Props {
 }
 
 /**
- * Everything about the session that isn't the card itself — deck choice,
- * playback speed, hidden cards, and settings transfer — lives behind one
+ * Everything about the session that isn't the card itself — language and deck
+ * choice, playback speed, hidden cards, and settings transfer — lives behind one
  * menu, so the card and its immediate controls (prev/flip/next, star, hide)
  * stay the focus of the screen.
  *
@@ -82,7 +83,7 @@ export default function ControlsMenu(props: Props) {
             ref={panelRef}
             role="dialog"
             aria-modal="true"
-            aria-label="Deck and settings menu"
+            aria-label="Language, deck and settings menu"
             tabIndex={-1}
             onClick={(e) => e.stopPropagation()}
             className="w-full sm:w-96 sm:mx-4 max-h-[85vh] sm:max-h-[80vh] overflow-y-auto overflow-x-hidden rounded-t-3xl sm:rounded-3xl border border-white/20 bg-slate-900 shadow-2xl flex flex-col items-stretch gap-6 p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] focus:outline-none"
@@ -100,14 +101,15 @@ export default function ControlsMenu(props: Props) {
 
             <DeckControls
               lang={props.lang}
+              onLanguageChange={props.onLanguageChange}
               mode={props.mode}
               onModeChange={props.onModeChange}
+              customCount={props.customCount}
               script={props.script}
               onScriptChange={props.onScriptChange}
               onShuffle={props.onShuffle}
               onRestart={props.onRestart}
               onClear={props.onClear}
-              customCount={props.customCount}
               englishFirst={props.englishFirst}
               onToggleEnglishFirst={props.onToggleEnglishFirst}
             />

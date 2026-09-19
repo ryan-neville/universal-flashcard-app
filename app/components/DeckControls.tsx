@@ -2,14 +2,18 @@
 
 import { useState } from "react";
 import { getLanguage, type LangId } from "../data/languages";
-import { getPack } from "../data/packs";
 import type { Mode } from "../lib/progress";
+import DeckSelector from "./DeckSelector";
+import LanguageSwitcher from "./LanguageSwitcher";
 import PlaybackSpeedControl from "./PlaybackSpeedControl";
 
 interface Props {
   lang: LangId;
+  onLanguageChange: (lang: LangId) => void;
   mode: Mode;
   onModeChange: (mode: Mode) => void;
+  /** Number of cards currently starred into "My List". */
+  customCount: number;
   /** Which script to show, for a language that has several. */
   script: string;
   onScriptChange: (script: string) => void;
@@ -17,59 +21,34 @@ interface Props {
   onRestart: () => void;
   /** Throws away every saved preference — deck, position, shuffle and hidden cards. */
   onClear: () => void;
-  /** Number of cards currently starred into "My List". */
-  customCount: number;
   englishFirst: boolean;
   onToggleEnglishFirst: () => void;
 }
 
 export default function DeckControls({
   lang,
+  onLanguageChange,
   mode,
   onModeChange,
+  customCount,
   script,
   onScriptChange,
   onShuffle,
   onRestart,
   onClear,
-  customCount,
   englishFirst,
   onToggleEnglishFirst,
 }: Props) {
   // Clearing is not undoable, so the button asks once before it fires.
   const [confirming, setConfirming] = useState(false);
 
-  const { decks, deckGroups } = getPack(lang);
   const scripts = getLanguage(lang).scripts;
-  const optionsByGroup = deckGroups.map((group) => ({
-    group,
-    options: decks.filter((d) => d.group === group).map((d) => ({ value: d.id, label: d.label })),
-  }));
 
   return (
     <div className="flex flex-col items-stretch gap-4">
-      {/* Deck selector */}
-      <select
-        value={mode}
-        onChange={(e) => onModeChange(e.target.value as Mode)}
-        className="min-h-[44px] w-full rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/40 touch-manipulation"
-        aria-label="Choose a deck"
-      >
-        <optgroup label="My List" className="text-gray-900">
-          <option value="custom" className="text-gray-900">
-            My List{customCount > 0 ? ` (${customCount})` : ""}
-          </option>
-        </optgroup>
-        {optionsByGroup.map(({ group, options }) => (
-          <optgroup key={group} label={group} className="text-gray-900">
-            {options.map((o) => (
-              <option key={o.value} value={o.value} className="text-gray-900">
-                {o.label}
-              </option>
-            ))}
-          </optgroup>
-        ))}
-      </select>
+      <LanguageSwitcher lang={lang} onChange={onLanguageChange} widthClass="w-full" />
+
+      <DeckSelector lang={lang} mode={mode} onChange={onModeChange} customCount={customCount} />
 
       {/* Only a language with more than one script (Mandarin) has anything to choose. */}
       {scripts && scripts.length > 1 && (

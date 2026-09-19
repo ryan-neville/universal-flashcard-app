@@ -75,8 +75,9 @@ app/
       index.ts          # audioManifests, one entry per language
   components/
     Flashcard.tsx       # Card component: flip, swipe, auto-fit text
-    DeckControls.tsx    # Deck picker, script picker, shuffle, restart, English-first
-    LanguageSwitcher.tsx# The language <select>
+    DeckControls.tsx    # Menu body: language, deck and script pickers, shuffle, restart, English-first
+    DeckSelector.tsx    # The deck <select>, in the flashcard menu
+    LanguageSwitcher.tsx# The language <select> (flashcard menu and phrasebook)
     PronunciationKey.tsx# The "?" dialog for a pack's pronunciation key
     NativeText.tsx      # Card text tagged with lang and dir
     PhraseList.tsx      # Phrasebook list, search, star/My List, drag-to-reorder
