@@ -90,8 +90,13 @@ def speech_parts(text: str) -> list[str]:
     """One segment split at its blanks — the pieces the voice actually reads.
 
     Every joint between two pieces is a blank, and becomes a pause.
+
+    A piece with no letter or digit in it — the "?" left over after "Où est ___ ?"
+    — is treated as empty: the voice has nothing to say for bare punctuation and
+    the endpoint returns no audio at all, which would fail the whole card.
     """
-    return [part.strip() for part in BLANK.split(text)]
+    pieces = [part.strip() for part in BLANK.split(text)]
+    return [p if any(ch.isalnum() for ch in p) else "" for p in pieces]
 
 
 def card_parts(spoken: str) -> list[str]:
