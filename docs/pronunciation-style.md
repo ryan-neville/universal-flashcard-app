@@ -24,6 +24,15 @@ Standard French (fr-FR), polite *vous* form for strangers.
 - `zh` is the *s* in "measure"; `ew` is French *u* (say "ee" with rounded lips); `uh` is the schwa and the vowel in *peu*; `aw` is the open *o* in *porte*; `oh` is the closed *o* in *gauche*; `ay` is *é*; `eh` is *è / ê / ai*; `ny` is *gn*; `wah` is *oi*; `r` is the throaty French *r*.
 - Liaison and elision are written as heard: `zhuh mah-PEHL` (*je m'appelle*).
 
+## Québécois French (`fr-ca`)
+
+The French spoken in Québec, polite *vous* form for strangers. Everything in the French section above holds; the differences are these.
+
+- **Affrication:** *t* and *d* before an *ee* or *ew* sound are said with a hiss, and are written `ts` and `dz`: *petite* is `puh-TSEET`, *sortie* `sawr-TSEE`, *du* `dzew`, *dix* `DZEES`, *poutine* `poo-TSEEN`, *crédit* `kray-DZEE`. A *t* or *d* before any other vowel is unchanged (`tay`, `day`).
+- The pack's wording differs from `fr` where Québec does: *bienvenue* for "you're welcome", *déjeuner / dîner / souper* for breakfast / lunch / dinner, *liqueur* for soda. `detail` says so, and what France would say.
+- **Local Life decks** (`quebecois-speech`, `quebec-essentials`, `quebec-food`) use the same respelling. A card with two spoken options is written `A / B` in the text and the respelling, and its clip says each with a pause between.
+- Informal words (*pantoute*, *tiguidou*, *asteure*) are spelled as Québécois write them; the respelling is what the voice says.
+
 ## Japanese (`ja`)
 
 The `ja` pack keeps the Hepburn romaji the app always used, since it is already readable by an English speaker. It is exempt from rule 3, and rules 4 and 5 hold as follows.

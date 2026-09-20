@@ -6,7 +6,7 @@
 
 import type { LangId } from "./languages.ts";
 
-export type DeckGroup = "Travel Phrasebook" | "Drinks" | "Characters";
+export type DeckGroup = "Travel Phrasebook" | "Drinks" | "Local Life" | "Characters";
 
 /** A deck id: a catalogue deck, or an `extraDecks` deck a pack adds for itself. */
 export type DeckId = string;

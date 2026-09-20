@@ -7,6 +7,7 @@ import type { LangId } from "../languages.ts";
 import { audioClips as ar } from "./ar.ts";
 import { audioClips as es } from "./es.ts";
 import { audioClips as fr } from "./fr.ts";
+import { audioClips as frCa } from "./fr-ca.ts";
 import { audioClips as it } from "./it.ts";
 import { audioClips as ja } from "./ja.ts";
 import { audioClips as pt } from "./pt.ts";
@@ -14,6 +15,7 @@ import { audioClips as zh } from "./zh.ts";
 
 export const audioManifests: Record<LangId, Readonly<Record<string, string>>> = {
   fr,
+  "fr-ca": frCa,
   es,
   it,
   ar,

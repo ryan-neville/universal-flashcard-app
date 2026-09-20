@@ -1,6 +1,6 @@
 # Universal Flashcards
 
-An interactive flashcard and travel-phrasebook app for learning a handful of phrases in seven languages: French, Spanish (Latin American), Italian, Arabic (Modern Standard), Portuguese (Brazilian), Mandarin (Simplified or Traditional) and Japanese. It is built to [docs/universal-flashcards-features.md](docs/universal-flashcards-features.md).
+An interactive flashcard and travel-phrasebook app for learning a handful of phrases in eight language packs: French, Québécois French, Spanish (Latin American), Italian, Arabic (Modern Standard), Portuguese (Brazilian), Mandarin (Simplified or Traditional) and Japanese. It is built to [docs/universal-flashcards-features.md](docs/universal-flashcards-features.md).
 
 > **The translations and respellings are Claude-drafted and have not been reviewed by native speakers.** Each language's `reviewed` flag in the registry is `false`. Do not rely on them, especially the Emergencies & Health phrases, for anything that matters.
 
@@ -12,6 +12,7 @@ An interactive flashcard and travel-phrasebook app for learning a handful of phr
 - **English-style pronunciation** under every card ("bohn-ZHOOR"), with a per-language pronunciation key behind a "?" button; Mandarin also shows pinyin with tone marks
 - **Right-to-left Arabic** — text, rows and the `___` blanks lay out correctly right to left, while the pronunciation and English stay left to right
 - **Mandarin scripts and characters** — a Simplified / Traditional toggle that swaps every card instantly (both play the same clip), plus a Characters group with Essential Hanzi (67 signs, numbers and menu characters) and Zhuyin (Bopomofo)
+- **Québécois French** — its own pack (`?lang=fr-ca`, voice `fr-CA-SylvieNeural`): all 143 concepts in Québec wording (*bienvenue*, *arrêt d'autobus*, *liqueur*, *déjeuner* for breakfast), with the Québec t/d hiss (`ts`, `dz`) in the respelling, plus a Local Life group of three decks — Québécois Speech, Getting By in Québec and Québec Food & Treats
 - **Bundled audio** — every card has a pre-rendered native-voice clip, so pronunciation works in Firefox and on machines with no speech pack installed
 - **Dedicated Phrasebook page** — browse and search a language's sections by English, pronunciation or the language itself; accent-insensitive
 - **My List** — star any card into one persistent per-language list, reorder it by drag-and-drop on the Phrasebook page, and study it directly
@@ -110,14 +111,14 @@ A `___` in a card is a blank: write it as three ASCII underscores in the text, t
 
 ### Adding a language
 
-1. Add an entry to [`app/data/languages.ts`](app/data/languages.ts): name, native name, `bcp47`, `dir`, `speech.match` (the primary subtag), the edge-tts voice and rate, and `reviewed: false`. Pick one regional variant (Spanish: Latin American; Portuguese: Brazilian) and say which in `variant`.
+1. Add an entry to [`app/data/languages.ts`](app/data/languages.ts): name, native name, `bcp47`, `dir`, `speech.match` (the primary subtag), the edge-tts voice and rate, and `reviewed: false`. Pick one regional variant (Spanish: Latin American; Portuguese: Brazilian) and say which in `variant`. A second regional variant of a language the app already has gets its own entry and pack, with a hyphenated id (`fr-ca` beside `fr`), the same audio folder name, and its own voice.
 2. Write `app/data/packs/<id>.ts` covering every catalogue id, with a `pronunciationKey`. Follow [docs/pronunciation-style.md](docs/pronunciation-style.md) and add the language's section to it. Import the pack in [`packs/index.ts`](app/data/packs/index.ts).
 3. Add the language to [`app/data/audio/index.ts`](app/data/audio/index.ts) (an empty manifest is written by `npm run audio -- --lang <id> --dry-run`), then generate its clips.
 4. `npm run lint`, `npm run build`, `npm run check`, and look at it at 375px in more than one browser.
 
 Removing a language is the reverse: a registry entry, one pack, one audio directory and one manifest.
 
-A language can add decks of its own that are not in the shared catalogue with `extraDecks` in its pack (for example a Characters deck); those cards need ids, `kind: "character"` and their own English.
+A language can add decks of its own that are not in the shared catalogue with `extraDecks` in its pack (for example a Characters deck, or Québec's Local Life decks); those cards need ids and their own English, and `kind: "character"` for a Characters deck. The deck's `group` is one of `DeckGroup` in [`flashcards.ts`](app/data/flashcards.ts), which also fixes the order groups appear in (`GROUP_ORDER` in [`packs/index.ts`](app/data/packs/index.ts)).
 
 ### Pronunciation audio
 
@@ -154,7 +155,7 @@ Verifies that every pack covers every catalogue id, has no duplicate text in a d
 
 ### Bundle size
 
-The packs are plain TypeScript imported statically, so rendering and the clip lookup are synchronous and identical on the server and the client. Measured with all seven packs and their audio manifests, gzipped first-load JS is 316.9 KB, against 249.9 KB for the Japanese-only app it grew from: 67 KB more, under the roughly 100 KB threshold at which the packs should be code-split, so they are not. Re-measure after adding a language.
+The packs are plain TypeScript imported statically, so rendering and the clip lookup are synchronous and identical on the server and the client. Measured with all eight packs and their audio manifests, gzipped client JS (every chunk in `.next/static/chunks`) is 328.7 KB, against 249.9 KB for the Japanese-only app it grew from: 78.8 KB more (the Québécois pack and manifest account for about 12 KB of that), under the roughly 100 KB threshold at which the packs should be code-split, so they are not. Re-measure after adding a language.
 
 ## Scripts
 
