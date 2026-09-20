@@ -3,10 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { getLanguage, type LangId } from "../data/languages";
-import { getPack } from "../data/packs";
+import type { PronunciationKeyItem } from "../data/packs/types";
 
 interface Props {
   lang: LangId;
+  /** The language pack's key: the symbols worth explaining, and what each means. */
+  items: readonly PronunciationKeyItem[];
   /** "icon" is the small "?" beside a pronunciation line; "button" is a labelled one. */
   variant?: "icon" | "button";
 }
@@ -22,7 +24,7 @@ interface Props {
  * ancestors, so the overlay stops click and touch events itself — otherwise
  * tapping it would flip the card underneath.
  */
-export default function PronunciationKey({ lang, variant = "icon" }: Props) {
+export default function PronunciationKey({ lang, items, variant = "icon" }: Props) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -42,7 +44,6 @@ export default function PronunciationKey({ lang, variant = "icon" }: Props) {
   }, [open]);
 
   const language = getLanguage(lang);
-  const { pronunciationKey } = getPack(lang);
   const stop = (e: React.SyntheticEvent) => e.stopPropagation();
 
   return (
@@ -105,7 +106,7 @@ export default function PronunciationKey({ lang, variant = "icon" }: Props) {
                 </button>
               </div>
               <dl className="flex flex-col gap-3 text-sm">
-                {pronunciationKey.map((item) => (
+                {items.map((item) => (
                   <div key={item.symbol} className="flex flex-col gap-0.5">
                     <dt className="font-semibold text-white">{item.symbol}</dt>
                     <dd className="text-white/70">{item.meaning}</dd>

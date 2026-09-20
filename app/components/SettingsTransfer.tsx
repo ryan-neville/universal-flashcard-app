@@ -32,7 +32,7 @@ export default function SettingsTransfer() {
     e.target.value = "";
     if (!file) return;
     const text = await file.text();
-    setStatus(importProgress(text) ? "imported" : "error");
+    setStatus((await importProgress(text)) ? "imported" : "error");
   };
 
   return (

@@ -20,7 +20,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { languages } from "../app/data/languages.ts";
-import { getPack } from "../app/data/packs/index.ts";
+import { loadPack } from "../app/data/packs/index.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = join(root, "scripts", "phrases");
@@ -44,7 +44,7 @@ for (const language of languages) {
 
   // One entry per distinct text: two cards that read the same share a clip.
   const byText = new Map();
-  for (const card of getPack(language.id).cards) {
+  for (const card of (await loadPack(language.id)).cards) {
     const existing = byText.get(card.text);
     if (existing) continue;
     const phrase = { text: card.text, pronunciation: card.pronunciation };

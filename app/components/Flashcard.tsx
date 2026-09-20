@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { type Flashcard as FlashcardType } from "../data/flashcards";
 import { getLanguage } from "../data/languages";
-import { getPack } from "../data/packs";
+import type { Pack } from "../data/packs";
 import { cardKey } from "../lib/progress";
 import { alternateForms, displayText, textLang } from "../lib/script";
 import { stop as stopSpeech } from "../lib/speech";
@@ -13,6 +13,8 @@ import SpeakButton from "./SpeakButton";
 
 interface Props {
   card: FlashcardType;
+  /** The card's language pack, for its deck's label and colour and its pronunciation key. */
+  pack: Pack;
   /** The stored script preference; only matters for a language with several. */
   script: string;
   onNext: () => void;
@@ -100,6 +102,7 @@ function phraseStyle(text: string): React.CSSProperties {
 
 export default function Flashcard({
   card,
+  pack,
   script,
   onNext,
   onPrev,
@@ -160,7 +163,7 @@ export default function Flashcard({
   };
 
   const language = getLanguage(card.lang);
-  const deck = getPack(card.lang).deckById.get(card.set);
+  const deck = pack.deckById.get(card.set);
   const setLabel = deck?.label ?? card.set;
   const setColor = deck?.color ?? "text-white/60";
   const shown = displayText(card, language, script);
@@ -194,7 +197,7 @@ export default function Flashcard({
       >
         {card.pronunciation}
       </span>
-      <PronunciationKey lang={card.lang} />
+      <PronunciationKey lang={card.lang} items={pack.pronunciationKey} />
     </span>
   );
 
@@ -256,7 +259,7 @@ export default function Flashcard({
         <span className="text-3xl sm:text-4xl font-bold text-white/90 text-center">
           {card.pronunciation}
         </span>
-        <PronunciationKey lang={card.lang} />
+        <PronunciationKey lang={card.lang} items={pack.pronunciationKey} />
       </span>
       {romanizationLine}
       <span

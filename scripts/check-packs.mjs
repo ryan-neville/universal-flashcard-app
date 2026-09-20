@@ -8,10 +8,10 @@
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { audioManifests } from "../app/data/audio/index.ts";
 import { catalog } from "../app/data/catalog.ts";
 import { languages } from "../app/data/languages.ts";
-import { getPack, packData } from "../app/data/packs/index.ts";
+import { buildPack } from "../app/data/packs/index.ts";
+import { packLoaders } from "../app/data/packs/loaders.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -47,7 +47,8 @@ for (const deck of catalog) {
 
 for (const language of languages) {
   const lang = language.id;
-  const data = packData[lang];
+  // The raw pack and its clip manifest, as the app fetches them on demand.
+  const { data, clips: manifest } = await packLoaders[lang]();
 
   // Every catalogue id, no extras except declared extraDecks.
   const extraIds = new Set((data.extraDecks ?? []).flatMap((d) => d.cards.map((c) => c.id)));
@@ -61,7 +62,7 @@ for (const language of languages) {
   }
   // The pack loader cannot build a pack with holes; the rest of the checks need it.
   if (missing.length) continue;
-  const pack = getPack(lang);
+  const pack = buildPack(lang, data);
 
   for (const deck of pack.decks) {
     const seen = new Map();
@@ -95,7 +96,6 @@ for (const language of languages) {
   }
 
   // Every card has a manifest entry and an mp3 on disk.
-  const manifest = audioManifests[lang];
   const clipDir = join(root, "public", "audio", lang);
   const noEntry = [];
   const noFile = [];

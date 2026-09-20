@@ -3,8 +3,9 @@
 // Node's TypeScript stripping) by `scripts/extract-phrases.mjs`, so it must stay
 // plain data with `.ts` import specifiers and no framework imports.
 //
-// Removing a language is one line here, its pack file, its audio directory and
-// its manifest. Adding one is the same in reverse — see README "Adding a language".
+// Removing a language is one entry here, its pack file, its audio directory, its
+// manifest and its entry in `packs/loaders.ts`. Adding one is the same in reverse —
+// see README "Adding a language".
 
 export interface ScriptOption {
   id: string;

@@ -21,7 +21,7 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import type { Flashcard } from "../data/flashcards";
 import { getLanguage, isLangId, type LangId } from "../data/languages";
-import { getPack, resolveCards } from "../data/packs";
+import { resolveCards, type Pack } from "../data/packs";
 import {
   cardKey,
   saveProgress,
@@ -34,8 +34,10 @@ import { getSection, getServerSection, saveSection, subscribeSection } from "../
 import { matchesQuery, parseQuery } from "../lib/search";
 import { displayText } from "../lib/script";
 import { stop as stopSpeech } from "../lib/speech";
+import { usePack, useReconcileProgress } from "../lib/usePack";
 import LanguageSwitcher from "./LanguageSwitcher";
 import NativeText from "./NativeText";
+import PackStatus from "./PackStatus";
 import PlaybackSpeedControl from "./PlaybackSpeedControl";
 import PronunciationKey from "./PronunciationKey";
 import SpeakButton from "./SpeakButton";
@@ -43,8 +45,10 @@ import SpeakButton from "./SpeakButton";
 /** A section id, the virtual section that lists every deck, or the user's custom list. */
 type Section = string;
 
-function isValidSection(lang: LangId, value: string | null): value is Section {
-  return value === "all" || value === "custom" || (value !== null && getPack(lang).deckById.has(value));
+/** Whether `value` names a section of `pack`; nothing does until the pack has loaded. */
+function isValidSection(pack: Pack | null, value: string | null): value is Section {
+  if (pack === null) return false;
+  return value === "all" || value === "custom" || (value !== null && pack.deckById.has(value));
 }
 
 /** The native text / pronunciation / English block shared by every row style. */
@@ -163,10 +167,17 @@ export default function PhraseList() {
   const searchParams = useSearchParams();
 
   const { lang, custom, script } = useActiveProgress();
+  // The language's sections arrive with its pack, fetched the first time the
+  // language is shown. `pack` is null until then.
+  const { pack, failed } = usePack(lang);
+  useReconcileProgress(pack);
   const sectionsByGroup = useMemo(() => {
-    const { decks, deckGroups } = getPack(lang);
-    return deckGroups.map((group) => ({ group, decks: decks.filter((d) => d.group === group) }));
-  }, [lang]);
+    if (!pack) return [];
+    return pack.deckGroups.map((group) => ({
+      group,
+      decks: pack.decks.filter((d) => d.group === group),
+    }));
+  }, [pack]);
 
   // The language named in the URL, once valid. An invalid one is ignored.
   const urlLangParam = searchParams.get("lang");
@@ -193,7 +204,8 @@ export default function PhraseList() {
   // Until the URL's language has been adopted into storage, `lang` (and so the
   // pack sections are validated against) is still the old one — and a section
   // that only exists in the new language would look invalid, and get rewritten
-  // out of the URL. Hold the section sync until they agree.
+  // out of the URL. Hold the section sync until they agree, and until the pack
+  // that can say which sections exist has loaded.
   const langPending = urlLang !== null && urlLang !== lang;
 
   // The URL wins when present (bookmarkable/shareable); otherwise fall back to
@@ -207,9 +219,9 @@ export default function PhraseList() {
     getServerSection,
   );
   const urlSection = searchParams.get("section");
-  const section: Section = isValidSection(lang, urlSection)
+  const section: Section = isValidSection(pack, urlSection)
     ? urlSection
-    : isValidSection(lang, storedSection)
+    : isValidSection(pack, storedSection)
       ? storedSection
       : "all";
 
@@ -231,14 +243,14 @@ export default function PhraseList() {
   // "/phrasebook") since the app can be mounted under a subpath — see AppLink's
   // mountPath.
   useEffect(() => {
-    if (langPending) return;
+    if (langPending || !pack) return;
     saveSection(lang, section);
     if (urlSection === section && urlLang === lang) return;
     const params = new URLSearchParams(searchParams.toString());
     params.set("lang", lang);
     params.set("section", section);
     router.replace(`${pathname}?${params.toString()}`, { scroll: false });
-  }, [langPending, lang, section, urlSection, urlLang, searchParams, pathname, router]);
+  }, [langPending, pack, lang, section, urlSection, urlLang, searchParams, pathname, router]);
 
   const handleLangChange = useCallback(
     (next: LangId) => {
@@ -248,9 +260,10 @@ export default function PhraseList() {
       setLanguage(next);
       setQuery("");
       // Land on the section this language was last showing, not whatever the
-      // URL still names from the language just left.
-      const remembered = getSection(next);
-      const nextSection = isValidSection(next, remembered) ? remembered : "all";
+      // URL still names from the language just left. Its pack has not loaded, so
+      // the section cannot be checked yet; one that no longer exists falls back
+      // to "all" once it has.
+      const nextSection = getSection(next) ?? "all";
       const params = new URLSearchParams(searchParams.toString());
       params.set("lang", next);
       params.set("section", nextSection);
@@ -260,7 +273,7 @@ export default function PhraseList() {
   );
 
   const customKeys = useMemo(() => new Set(custom), [custom]);
-  const customCards = useMemo(() => resolveCards(getPack(lang), custom), [lang, custom]);
+  const customCards = useMemo(() => (pack ? resolveCards(pack, custom) : []), [pack, custom]);
 
   const handleToggleStar = useCallback(
     (card: Flashcard) => {
@@ -273,11 +286,11 @@ export default function PhraseList() {
   const q = useMemo(() => parseQuery(query), [query]);
 
   const shownSections = useMemo(() => {
-    const { decks } = getPack(lang);
-    if (section === "all") return decks;
+    if (!pack) return [];
+    if (section === "all") return pack.decks;
     if (section === "custom") return [];
-    return decks.filter((d) => d.id === section);
-  }, [lang, section]);
+    return pack.decks.filter((d) => d.id === section);
+  }, [pack, section]);
 
   const visibleSections = useMemo(() => {
     if (!q) return shownSections.map((deck) => ({ deck, cards: deck.cards }));
@@ -323,6 +336,16 @@ export default function PhraseList() {
     [custom],
   );
 
+  // The language can still be switched while its cards load, or if they could not.
+  if (!pack) {
+    return (
+      <div className="w-full max-w-2xl flex flex-col items-center gap-6">
+        <LanguageSwitcher lang={lang} onChange={handleLangChange} />
+        <PackStatus lang={lang} failed={failed} />
+      </div>
+    );
+  }
+
   return (
     <div className="w-full max-w-2xl flex flex-col items-center gap-6">
       {/* Language selector */}
@@ -366,7 +389,7 @@ export default function PhraseList() {
 
       <PlaybackSpeedControl />
 
-      <PronunciationKey lang={lang} variant="button" />
+      <PronunciationKey lang={lang} items={pack.pronunciationKey} variant="button" />
 
       <p className="text-white/50 text-sm" aria-live="polite">
         {total} {total === 1 ? "phrase" : "phrases"}
