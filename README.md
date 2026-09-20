@@ -1,6 +1,6 @@
 # Universal Flashcards
 
-An interactive flashcard and travel-phrasebook app for learning a handful of phrases in eight language packs: French, Québécois French, Spanish (Latin American), Italian, Arabic (Modern Standard), Portuguese (Brazilian), Mandarin (Simplified or Traditional) and Japanese. It is built to [docs/universal-flashcards-features.md](docs/universal-flashcards-features.md).
+An interactive flashcard and travel-phrasebook app for learning a handful of phrases in twenty language packs: French, Québécois French, Spanish (Latin American), Spanish (Spain), Italian, Arabic (Modern Standard), Portuguese (Brazilian), Mandarin (Simplified or Traditional), Japanese, German, Dutch, Greek, Polish, Russian, Swedish, Norwegian (Bokmål), Danish, Finnish, Turkish and Ukrainian. It is built to [docs/universal-flashcards-features.md](docs/universal-flashcards-features.md).
 
 > **The translations and respellings are Claude-drafted and have not been reviewed by native speakers.** Each language's `reviewed` flag in the registry is `false`. Do not rely on them, especially the Emergencies & Health phrases, for anything that matters.
 

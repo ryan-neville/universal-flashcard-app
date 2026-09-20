@@ -86,3 +86,94 @@ Mainland Mandarin (zh-CN). The card shows Simplified or Traditional, chosen by t
 - Pinyin `j q x` (before ee and ew) are `j ch sh`; the "buzzing" syllables *zhi chi shi ri* are `jr chr shr rr`, and *zi ci si* are `dzuh tsuh suh`; pinyin `z` and `c` are `dz` and `ts`.
 - `ew` is *ü*; `uh` is *e*; `un` is *en*; `ung` is *eng*; `ow`, `eye` and `ay` are *ao*, *ai* and *ei*.
 - **Characters group** (`essential-hanzi`, `zhuyin`): the front is a single glyph at display size. The back shows the sound, the pinyin, the English, and the Traditional form when it differs. For Zhuyin the `english` line describes the sound ("b as in boy — unaspirated"), and a spoken example syllable is played instead of the bare symbol.
+
+## Spanish, Spain (`es-es`)
+
+The Spanish of Spain (es-ES), polite *usted* form. Everything in the Spanish section above holds, with these differences.
+
+- **`th` for c and z.** *c* before e/i and *z* are said like the "th" in "think" in Spain, so *gracias* is `GRAH-thyahs` and *cinco* is `THEEN-koh`. The Latin American pack says `s`. Every other consonant is as for `es`.
+- The pack's wording differs from `es` where Spain does (*billete, zumo, carta, caña, aseos*, *me he perdido*), and `detail` says so.
+
+## German (`de`)
+
+Standard German (de-DE), polite *Sie* form.
+
+- **Stress:** the stressed syllable of every word of two or more syllables, in capitals: `DAHN-kuh`, `ows-VEE-duh-zay-un`. Small function words are lowercase. A compound is stressed on its first part.
+- `kh` is *ch* (after a, o, u, au as in "loch"; after e, i, ö, ü softer, like a hissed "h"); `sh` is *sch* and the *s* of *st-* and *sp-* at the start of a word; `ts` is *z*; `v` is *w*; `f` is *v* and *f*; `z` is a voiced *s* before a vowel; `y` is *j*.
+- `ew` is *ü*; `ur` is *ö*; `eye`, `ow`, `oy` are *ei / ai*, *au*, *eu / äu*; `ay` is a long *e* with no glide. A weak final *-e* and *-er* are `uh`, *-en* is `un`.
+
+## Dutch (`nl`)
+
+Dutch of the Netherlands (nl-NL), polite *u* form.
+
+- **Stress:** as for German.
+- `kh` is *g* and *ch*, a rasp at the back of the throat; `v` is *w* and `f` is *v*; `y` is *j*; `ch` is *-tje* at the end of a word.
+- `ay` and `oh` are the long *ee* and *oo*, held steady with no glide. `ew` is *uu*, `ur` is *eu*, `ow` is *au / ou / ui*, `eye` is *ij / ei*. A weak *-e*, *-en*, *-er* is `uh` / `uhr`.
+
+## Greek (`el`)
+
+Modern Greek (el-GR), polite plural form.
+
+- **Stress:** the syllable that carries the accent mark in Greek, in capitals; small function words are lowercase.
+- `dh` is *δ* ("this"), `th` is *θ* ("think"), `gh` is *γ* before a, o, ou (a soft gargled g), `y` is *γ* before e, i, `kh` is *χ*. `b`, `d`, `g` are *μπ, ντ, γκ* at the start of a word and `mb`, `nd`, `ng` inside one. `ts` and `dz` are *τσ* and *τζ*.
+- `ee` is *η, ι, υ, ει, οι*; `ah eh oh oo` are *α, ε / αι, ο / ω, ου*. The question mark is written ";" in the Greek text.
+
+## Polish (`pl`)
+
+Polish (pl-PL), polite form built on *pan* / *pani*.
+
+- **Stress:** the second-to-last syllable, in capitals.
+- `sh zh ch` are *sz*, *rz / ż*, *cz*; the soft *ś ć ź* (and *si ci zi*) are written `sh`, `ch`, `zh` too, said lighter. `kh` is *ch* and *h*; `ts dz j` are *c*, *dz*, *dź / dż*; `v` is *w* and `w` is *ł*.
+- `awn` and `ehn` are the nasal vowels *ą* and *ę* (a final *ę* is `eh`); `ih` is *y*; `oo` is *ó* and *u*; `ahy ay oy` are *aj, ej, oj*.
+
+## Russian (`ru`)
+
+Russian (ru-RU), polite *вы* form. The card is masculine and `detail` gives the feminine.
+
+- **Stress:** the stressed syllable in capitals. Russian reduces its vowels away from the stress, and the respelling writes what is heard: an unstressed *о* is `ah` (`spah-SEE-bah`).
+- `kh zh sh shch ch ts` are *х, ж, ш, щ, ч, ц*. A consonant followed by `y` is soft (`nyeht`, `tyeh`). `yeh yah yoo yoh` are *е, я, ю, ё*; `ih` is *ы*; `ahy` and `oy` are *ай* and *ой*.
+
+## Swedish (`sv`)
+
+Swedish (sv-SE), *du* to everyone.
+
+- **Stress:** the stressed syllable in capitals. Swedish also has a pitch accent and vowel length that a respelling cannot show.
+- `ew` is *y* and *u* (rounded lips); `ur` is *ö*; `oh` is *å*; `oo` is a long *o*; `ay` is a long *e*; `eh` is a short *e* and *ä*.
+- `sh` is *sj, tj* and *k* before a front vowel; `y` is *j* and *g* before a front vowel.
+
+## Norwegian, Bokmål (`no`)
+
+Norwegian Bokmål (nb-NO), *du* to everyone. The differences from Swedish are these.
+
+- `kh` is *kj* and *tj*, a hissed "h" as in "huge"; `sh` is *sj* and *skj*; `eye` is *ei / ej*; `oy` is *øy*.
+- The vowel letters are as for Swedish: `ew` is *y* and *u*, `ur` is *ø*, `oh` is *å*.
+
+## Danish (`da`)
+
+Danish (da-DK), *du* to everyone and *I* for a group.
+
+- **A best-effort respelling.** Danish consonants soften or vanish and the glottal catch (the *stød*) cannot be written, so the respelling shows the shape of a word and the voice is the reference.
+- `dh` is the soft *d* after a vowel (like "th" in "this", said lightly). `ah` at the end of a syllable stands for *r* after a vowel. `aw` is a short *o* / *å*; `oh` is a long one. `uh` is the weak final vowel.
+- `ew` is *y*, `ur` is *ø*, `eye` is *ej*, `oy` is *øj*.
+
+## Finnish (`fi`)
+
+Finnish (fi-FI), polite *te* form for staff, and "kiitos" after most requests.
+
+- **Stress:** always the first syllable of each word, in capitals.
+- `ae` is *ä*, `ur` is *ö*, `ew` is *y*. A doubled letter is a long sound and stays doubled: `KEE-tohs`, `KAHK-see`. `y` is *j*.
+- Nouns change their endings for almost every use, so where a blank stands for a place or a food, `detail` gives the ending to add.
+
+## Turkish (`tr`)
+
+Turkish (tr-TR), polite *siz* form.
+
+- **Stress:** usually the last syllable, in capitals; a small particle such as *mi* is lowercase.
+- `uh` is *ı* (dotless i), `ee` is *i*, `ur` is *ö*, `ew` is *ü*. `ch` and `sh` are *ç* and *ş*; `j` is *c* ("jam") and `zh` is *j* ("measure"). *ğ* is silent and is not written.
+
+## Ukrainian (`uk`)
+
+Ukrainian (uk-UA), polite *ви* form. The card is masculine and `detail` gives the feminine.
+
+- **Stress:** the stressed syllable in capitals. Unlike Russian, Ukrainian does not reduce its vowels: an unstressed *о* stays `oh`.
+- `h` is *г* (a soft "h") and `g` is *ґ*; `ih` is *и*, `ee` is *і*, `yee` is *ї*, `yeh` is *є*. `kh zh sh shch ch ts` are as in Russian, and a consonant followed by `y` is soft.
