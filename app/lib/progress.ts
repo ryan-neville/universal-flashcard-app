@@ -1,7 +1,8 @@
 import { useSyncExternalStore } from "react";
 import { cardKey, type Flashcard } from "../data/flashcards";
+import { catalog } from "../data/catalog";
 import { DEFAULT_LANG, isLangId, languages, type LangId } from "../data/languages";
-import { getPack } from "../data/packs";
+import type { Pack } from "../data/packs";
 import { legacyToStore, readLegacy } from "./migrate";
 
 export { cardKey } from "../data/flashcards";
@@ -76,13 +77,17 @@ function isPlaybackRate(value: unknown): value is number {
   );
 }
 
-/** A language's first deck — where it opens on a first visit. */
-export function firstMode(lang: LangId): Mode {
-  return getPack(lang).decks[0].id;
+/**
+ * The deck a language opens on at first: the catalogue's first, which every pack
+ * starts with (`buildPack` lays the catalogue's decks out first, in order). Known
+ * without loading the pack, so a default never waits on one.
+ */
+export function firstMode(): Mode {
+  return catalog[0].id;
 }
 
-function defaultLangProgress(lang: LangId): LangProgress {
-  return { mode: firstMode(lang), index: 0, order: null, hidden: [], custom: [] };
+function defaultLangProgress(): LangProgress {
+  return { mode: firstMode(), index: 0, order: null, hidden: [], custom: [] };
 }
 
 function defaultStore(): ProgressStore {
@@ -96,13 +101,14 @@ function defaultStore(): ProgressStore {
   };
 }
 
-export function isMode(value: unknown, lang: LangId): value is Mode {
-  return value === "custom" || (typeof value === "string" && getPack(lang).deckById.has(value));
+/** Whether `value` names one of `pack`'s decks, or the user's custom list. */
+export function isMode(value: unknown, pack: Pack): value is Mode {
+  return value === "custom" || (typeof value === "string" && pack.deckById.has(value));
 }
 
 function flatten(store: ProgressStore): Progress {
   const { lang, englishFirst, playbackRate, script } = store;
-  return { lang, englishFirst, playbackRate, script, ...(store.byLang[lang] ?? defaultLangProgress(lang)) };
+  return { lang, englishFirst, playbackRate, script, ...(store.byLang[lang] ?? defaultLangProgress()) };
 }
 
 export const DEFAULT_PROGRESS: Progress = flatten(defaultStore());
@@ -119,28 +125,32 @@ export function toggleStar(current: string[], card: Flashcard): string[] {
   return toggleCustomKey(current, cardKey(card));
 }
 
-/** Keeps only the ids of cards this language actually has. */
-function knownKeys(value: unknown, lang: LangId): string[] {
+/** The distinct strings in `value`, in order. */
+function stringList(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
-  const { cardByKey } = getPack(lang);
-  return [...new Set(value.filter((k): k is string => typeof k === "string" && cardByKey.has(k)))];
+  return [...new Set(value.filter((k): k is string => typeof k === "string"))];
 }
 
-function sanitizeLang(value: unknown, lang: LangId): LangProgress {
-  const fallback = defaultLangProgress(lang);
+/**
+ * Checks the shape of one language's saved progress. Whether its deck and card
+ * ids exist is not checked here — that needs the language's pack, which is
+ * fetched on demand; `reconcileProgress` does it once the pack has loaded.
+ */
+function sanitizeLang(value: unknown): LangProgress {
+  const fallback = defaultLangProgress();
   if (typeof value !== "object" || value === null) return fallback;
   const { mode, index, order, hidden, custom } = value as Record<string, unknown>;
   return {
-    mode: isMode(mode, lang) ? mode : fallback.mode,
+    mode: typeof mode === "string" && mode !== "" ? mode : fallback.mode,
     index: Number.isInteger(index) && (index as number) >= 0 ? (index as number) : 0,
     order: Array.isArray(order) && order.every((n) => Number.isInteger(n)) ? (order as number[]) : null,
-    hidden: knownKeys(hidden, lang),
-    custom: knownKeys(custom, lang),
+    hidden: stringList(hidden),
+    custom: stringList(custom),
   };
 }
 
 /**
- * Validates and sanitizes a v2 store, or `null` if the text isn't an object at
+ * Validates the shape of a v2 store, or `null` if the text isn't an object at
  * all — used to tell a corrupt/foreign import file apart from one that's merely
  * missing some fields. Languages this build doesn't have are ignored.
  */
@@ -155,7 +165,7 @@ function sanitizeStore(parsed: unknown): ProgressStore | null {
   if (typeof byLang === "object" && byLang !== null) {
     for (const { id } of languages) {
       const entry = (byLang as Record<string, unknown>)[id];
-      if (entry !== undefined) store.byLang[id] = sanitizeLang(entry, id);
+      if (entry !== undefined) store.byLang[id] = sanitizeLang(entry);
     }
   }
   return store;
@@ -198,28 +208,43 @@ function writeRaw(raw: string): boolean {
   }
 }
 
+let migrationStarted = false;
+
 /**
  * One-off import of the legacy single-language store. Runs when there is no v2
  * store and it has not run before; the legacy keys are left in place.
+ *
+ * Converting it needs the Japanese pack, which loads on demand, so this finishes
+ * after `readStore` has returned: the store is written and subscribers notified
+ * once it is done. The one-off flag is only set then, so a pack that would not
+ * load is retried on the next visit rather than losing the import.
  */
-function migrateOnce(): string | null {
+function migrateOnce(): void {
+  if (migrationStarted) return;
   try {
-    if (localStorage.getItem(MIGRATED_KEY) !== null) return null;
+    if (localStorage.getItem(MIGRATED_KEY) !== null) return;
   } catch {
-    return null;
+    return;
   }
-  const store = legacyToStore(readLegacy());
-  try {
-    localStorage.setItem(MIGRATED_KEY, "1");
-  } catch {
-    // Blocked storage held no legacy data to lose.
-  }
-  if (!store) return null;
-  const sane = sanitizeStore(store);
-  if (!sane) return null;
-  const raw = JSON.stringify(sane);
-  writeRaw(raw);
-  return raw;
+  migrationStarted = true;
+  legacyToStore(readLegacy()).then(
+    (legacy) => {
+      const sane = sanitizeStore(legacy);
+      // Anything the user saved while the pack was loading wins over the import.
+      if (sane && readRaw() === null) {
+        writeRaw(JSON.stringify(sane));
+        notify();
+      }
+      try {
+        localStorage.setItem(MIGRATED_KEY, "1");
+      } catch {
+        // Blocked storage held no legacy data to lose.
+      }
+    },
+    () => {
+      // The Japanese pack would not load. Leave the flag unset: next visit retries.
+    },
+  );
 }
 
 // getSnapshot must return the same object while the underlying data is
@@ -244,8 +269,8 @@ export function subscribe(onChange: () => void): () => void {
 }
 
 function readStore(): ProgressStore {
-  let raw = readRaw();
-  if (raw === null) raw = migrateOnce();
+  const raw = readRaw();
+  if (raw === null) migrateOnce();
   if (raw !== cache.raw) {
     const store = raw === null ? defaultStore() : (tryParse(raw) ?? defaultStore());
     cache = { raw, store, value: flatten(store) };
@@ -284,7 +309,7 @@ function saveStore(store: ProgressStore): void {
 export function saveProgress(patch: Partial<Omit<Progress, "lang">>): void {
   const store = readStore();
   const { englishFirst, playbackRate, script, ...rest } = patch;
-  const active = store.byLang[store.lang] ?? defaultLangProgress(store.lang);
+  const active = store.byLang[store.lang] ?? defaultLangProgress();
   saveStore({
     ...store,
     ...(englishFirst !== undefined && { englishFirst }),
@@ -308,13 +333,14 @@ export function exportProgress(): string {
 
 /**
  * Restores settings from a blob produced by `exportProgress`, or from the flat
- * export of the single-language version of this app. Returns `false` (and leaves
- * storage untouched) if `raw` isn't a recognizable settings export.
+ * export of the single-language version of this app. Resolves to `false` (and
+ * leaves storage untouched) if `raw` isn't a recognizable settings export.
  *
  * A v2 export replaces whatever is stored. A legacy export only ever held
- * one language, so it replaces that language and leaves the others alone.
+ * one language, so it replaces that language and leaves the others alone; it is
+ * async because converting it needs the Japanese pack.
  */
-export function importProgress(raw: string): boolean {
+export async function importProgress(raw: string): Promise<boolean> {
   let parsed: unknown;
   try {
     parsed = JSON.parse(raw);
@@ -327,7 +353,12 @@ export function importProgress(raw: string): boolean {
   if ((parsed as { version?: unknown }).version === 2) {
     next = sanitizeStore(parsed);
   } else {
-    const legacy = sanitizeStore(legacyToStore({ progress: parsed, section: null }));
+    let legacy: ProgressStore | null;
+    try {
+      legacy = sanitizeStore(await legacyToStore({ progress: parsed, section: null }));
+    } catch {
+      return false;
+    }
     if (!legacy) return false;
     const current = readStore();
     next = { ...legacy, byLang: { ...current.byLang, ja: legacy.byLang.ja } };
@@ -336,6 +367,31 @@ export function importProgress(raw: string): boolean {
   if (!writeRaw(JSON.stringify(next))) return false;
   notify();
   return true;
+}
+
+/**
+ * Checks `pack`'s saved progress against what the pack actually has: a deck
+ * that no longer exists falls back to the first, and hidden or starred cards
+ * that no longer exist are dropped. `sanitizeStore` cannot do this, since it
+ * runs before — and without — the language's pack, so whoever loads a pack calls
+ * this. It writes only when something was wrong.
+ */
+export function reconcileProgress(pack: Pack): void {
+  const store = readStore();
+  const saved = store.byLang[pack.lang];
+  if (!saved) return;
+
+  const mode = isMode(saved.mode, pack) ? saved.mode : firstMode();
+  const hidden = saved.hidden.filter((k) => pack.cardByKey.has(k));
+  const custom = saved.custom.filter((k) => pack.cardByKey.has(k));
+  if (
+    mode === saved.mode &&
+    hidden.length === saved.hidden.length &&
+    custom.length === saved.custom.length
+  ) {
+    return;
+  }
+  saveStore({ ...store, byLang: { ...store.byLang, [pack.lang]: { ...saved, mode, hidden, custom } } });
 }
 
 /** Forgets every saved preference — language, deck, position, shuffle order, lists. */

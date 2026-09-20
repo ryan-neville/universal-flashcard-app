@@ -70,16 +70,18 @@ app/
       types.ts          # Pack shapes and definePack
       fr.ts, es.ts, it.ts, ar.ts, pt.ts, zh.ts, ja.ts
                         # One pack per language: card id -> text, pronunciation, detail
-      index.ts          # getPack(lang): builds decks, cards and lookups
+      loaders.ts        # One dynamic import() per language: its pack and clip manifest
+      index.ts          # loadPack(lang): fetches on demand, builds decks, cards and lookups
     audio/
       <lang>.ts         # Generated: card text -> clip stem
-      index.ts          # audioManifests, one entry per language
+      index.ts          # Registry of the manifests loaded so far
   components/
     Flashcard.tsx       # Card component: flip, swipe, auto-fit text
     DeckControls.tsx    # Menu body: language, deck and script pickers, shuffle, restart, English-first
     DeckSelector.tsx    # The deck <select>, in the flashcard menu
     LanguageSwitcher.tsx# The language <select> (flashcard menu and phrasebook)
     PronunciationKey.tsx# The "?" dialog for a pack's pronunciation key
+    PackStatus.tsx      # "Loading French…", or why a language did not load
     NativeText.tsx      # Card text tagged with lang and dir
     PhraseList.tsx      # Phrasebook list, search, star/My List, drag-to-reorder
     HiddenCards.tsx     # UI for cards hidden from the active deck
@@ -92,6 +94,7 @@ app/
     search.ts           # English / pronunciation / native-text query matching
     script.ts           # Script selection helpers (Simplified / Traditional)
     speech.ts           # Clip playback, and the Web Speech fallback
+    usePack.ts          # usePack(lang): a language's pack, loaded on demand
 scripts/
   extract-phrases.mjs   # Registry + packs -> scripts/phrases/<lang>.json
   generate-audio.py     # phrases -> public/audio/<lang>/ and app/data/audio/<lang>.ts
@@ -112,17 +115,17 @@ A `___` in a card is a blank: write it as three ASCII underscores in the text, t
 ### Adding a language
 
 1. Add an entry to [`app/data/languages.ts`](app/data/languages.ts): name, native name, `bcp47`, `dir`, `speech.match` (the primary subtag), the edge-tts voice and rate, and `reviewed: false`. Pick one regional variant (Spanish: Latin American; Portuguese: Brazilian) and say which in `variant`. A second regional variant of a language the app already has gets its own entry and pack, with a hyphenated id (`fr-ca` beside `fr`), the same audio folder name, and its own voice.
-2. Write `app/data/packs/<id>.ts` covering every catalogue id, with a `pronunciationKey`. Follow [docs/pronunciation-style.md](docs/pronunciation-style.md) and add the language's section to it. Import the pack in [`packs/index.ts`](app/data/packs/index.ts).
-3. Add the language to [`app/data/audio/index.ts`](app/data/audio/index.ts) (an empty manifest is written by `npm run audio -- --lang <id> --dry-run`), then generate its clips.
+2. Write `app/data/packs/<id>.ts` covering every catalogue id, with a `pronunciationKey`. Follow [docs/pronunciation-style.md](docs/pronunciation-style.md) and add the language's section to it.
+3. Write an empty audio manifest with `npm run audio -- --lang <id> --dry-run`, then add the language to [`packs/loaders.ts`](app/data/packs/loaders.ts): one entry importing its pack and that manifest. Then generate its clips.
 4. `npm run lint`, `npm run build`, `npm run check`, and look at it at 375px in more than one browser.
 
-Removing a language is the reverse: a registry entry, one pack, one audio directory and one manifest.
+Removing a language is the reverse: a registry entry, one pack, one audio directory, one manifest and one entry in `packs/loaders.ts`.
 
 A language can add decks of its own that are not in the shared catalogue with `extraDecks` in its pack (for example a Characters deck, or Québec's Local Life decks); those cards need ids and their own English, and `kind: "character"` for a Characters deck. The deck's `group` is one of `DeckGroup` in [`flashcards.ts`](app/data/flashcards.ts), which also fixes the order groups appear in (`GROUP_ORDER` in [`packs/index.ts`](app/data/packs/index.ts)).
 
 ### Pronunciation audio
 
-Every card has a pre-rendered clip in `public/audio/<lang>/`, looked up through the generated manifest `app/data/audio/<lang>.ts`. These are committed on purpose, and **must not be replaced with speech synthesis at runtime**.
+Every card has a pre-rendered clip in `public/audio/<lang>/`, looked up through the generated manifest `app/data/audio/<lang>.ts`, which loads with its language's pack. These are committed on purpose, and **must not be replaced with speech synthesis at runtime**.
 
 They exist because the Web Speech API cannot carry this on its own: **Firefox ships no voices of its own** and can only speak with one installed in the OS, so a machine without the right speech pack has no voice for that language at all. On Windows it is worse than it sounds — the packs install under the `Speech_OneCore` registry hive, which Firefox does not read. Chrome and Edge hide the problem by bundling their own voices, which is why the feature can look fine in testing and be silent in Firefox. Coverage varies widely by language, so Arabic and Mandarin are the most exposed. The clips play identically in all four engines and need no OS support. Web Speech is kept only as a fallback for text with no clip, picked by the language's `speech.match`.
 
@@ -153,9 +156,25 @@ npm run check
 
 Verifies that every pack covers every catalogue id, has no duplicate text in a deck, has a clean non-empty `pronunciation`, has an audio manifest entry and an mp3 on disk for every card, and contains no Japanese kana outside the `ja` pack. It exits non-zero on failure and warns about clips no card uses. It is a manual gate, not run by CI (which only releases); run it, along with `npm run lint` and `npm run build`, before merging.
 
-### Bundle size
+### Bundle size and loading
 
-The packs are plain TypeScript imported statically, so rendering and the clip lookup are synchronous and identical on the server and the client. Measured with all eight packs and their audio manifests, gzipped client JS (every chunk in `.next/static/chunks`) is 328.7 KB, against 249.9 KB for the Japanese-only app it grew from: 78.8 KB more (the Québécois pack and manifest account for about 12 KB of that), under the roughly 100 KB threshold at which the packs should be code-split, so they are not. Re-measure after adding a language.
+A language is fetched the first time it is shown, not with the app. [`packs/loaders.ts`](app/data/packs/loaders.ts) holds one dynamic `import()` per language covering its pack and its clip manifest, so the bundler emits a chunk for each and a visitor downloads only the languages they open. `loadPack(lang)` in [`packs/index.ts`](app/data/packs/index.ts) fetches and caches them, and `usePack(lang)` gives a component the pack, or `null` while it loads. Every consumer must handle that `null`: nothing outside the loader may import a pack or a manifest statically, or it drags that language back into the main bundle.
+
+The catalogue, the language registry and the pack builder stay in the main bundle, since every language needs them; a pack's contents do not. The pages are client-rendered (`useSearchParams` bails out of prerendering), so no language has to be bundled for server rendering either.
+
+Measured as gzipped client JS (`.next/static/chunks`; "first load" is the scripts the prerendered HTML references):
+
+| | Before (all eight packs bundled) | After (on demand) |
+|---|---|---|
+| First load, `/` | 248.3 KB | 198.4 KB |
+| First load, `/phrasebook` | 259.9 KB | 209.9 KB |
+| One language, fetched when opened | already in the above | about 6–7 KB (Québécois 10.7, Mandarin 12.5) |
+
+Re-measure after adding a language: a new pack should appear as chunks of its own and not in either first-load figure.
+
+A language that fails to load (offline, or a chunk replaced by a deploy) shows a message with a reload button. It cannot be retried in place: Turbopack's chunk loader keeps a failed chunk's rejection for the life of the page, so a second `import()` fails immediately without a request. Languages already loaded keep working.
+
+Saved progress is checked for shape when it is read, but not against the packs, which may not have loaded. `reconcileProgress` (called by `useReconcileProgress`) drops unknown decks and card ids once a language's pack arrives. The one-off import of the Japanese-only app's storage loads the `ja` pack, and only when there is legacy progress to convert.
 
 ## Scripts
 

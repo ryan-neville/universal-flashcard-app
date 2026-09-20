@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useSyncExternalStore } from "react";
-import { audioManifests } from "../data/audio";
+import { getClips } from "../data/audio";
 import { getLanguage, languages, type LangId } from "../data/languages";
 import { getSnapshot as getProgress } from "./progress";
 
@@ -95,15 +95,25 @@ function speechText(text: string): string {
 }
 
 /**
+ * The clip filename stem for `text` in `lang`, or undefined if there is none —
+ * including while `lang`'s pack has not loaded, which never affects a card on
+ * screen: a card only exists once its pack, and so its manifest, has loaded.
+ */
+function clipFor(lang: LangId, text: string): string | undefined {
+  const clips = getClips(lang);
+  // `Object.hasOwn` rather than a truthiness test: a bare lookup would find
+  // inherited members like `toString` and treat them as clip names.
+  return clips !== undefined && Object.hasOwn(clips, text) ? clips[text] : undefined;
+}
+
+/**
  * Whether `text` has a bundled clip in `lang`, and so can be pronounced
  * regardless of which voices the browser or OS provides. Pure and SSR-safe, so a
  * button can be rendered on the server rather than popping in after the browser
  * is probed.
  */
 export function hasClip(lang: LangId, text: string): boolean {
-  // `Object.hasOwn` rather than a truthiness test: a bare lookup would find
-  // inherited members like `toString` and treat them as clip names.
-  return Object.hasOwn(audioManifests[lang], text);
+  return clipFor(lang, text) !== undefined;
 }
 
 /** The synthesiser, or null during SSR and in browsers without Web Speech. */
@@ -277,10 +287,11 @@ export function stop(): void {
  * phrase that replaced it.
  */
 function playClip(lang: LangId, text: string, key: string, spoken: string): boolean {
-  if (!hasClip(lang, text)) return false;
+  const stem = clipFor(lang, text);
+  if (stem === undefined) return false;
   if (typeof window === "undefined" || typeof window.Audio !== "function") return false;
 
-  const el = new window.Audio(`${clipBase(lang)}${audioManifests[lang][text]}.mp3`);
+  const el = new window.Audio(`${clipBase(lang)}${stem}.mp3`);
   setClipRate(el, getProgress().playbackRate);
 
   const finish = () => {

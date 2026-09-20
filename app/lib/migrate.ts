@@ -10,8 +10,11 @@
 // identified by catalogue id, so each legacy key is looked up in the current
 // `ja` pack (`${card.set}|${card.text}` → `card.id`); a key whose card no longer
 // exists (the kana and menu-guide decks, reworded cards) is dropped silently.
+//
+// The `ja` pack is loaded on demand like any other, so the conversion is async —
+// and only fetches it when there is legacy progress to convert.
 
-import { getPack } from "../data/packs";
+import { loadPack, type Pack } from "../data/packs";
 
 export const LEGACY_PROGRESS_KEY = "japanese-flashcards:progress";
 export const LEGACY_SECTION_KEY = "japanese-flashcards:phrasebook-section";
@@ -45,9 +48,9 @@ export function readLegacy(): LegacyStore {
 const normalizeBlank = (text: string): string => text.replace(/＿+/g, "___");
 
 /** `set|text` (legacy key) → current card id, built from the `ja` pack. */
-function legacyKeyLookup(): Map<string, string> {
+function legacyKeyLookup(ja: Pack): Map<string, string> {
   const lookup = new Map<string, string>();
-  for (const card of getPack("ja").cards) lookup.set(`${card.set}|${normalizeBlank(card.text)}`, card.id);
+  for (const card of ja.cards) lookup.set(`${card.set}|${normalizeBlank(card.text)}`, card.id);
   return lookup;
 }
 
@@ -67,15 +70,16 @@ function mapKeys(value: unknown, lookup: Map<string, string>): string[] {
  * for `progress.ts` to sanitize. `null` when there is no legacy progress (or the
  * blob has none of the legacy fields, as a foreign JSON file wouldn't). The
  * legacy section, if any, is written to the per-language section key here.
+ * Rejects if the `ja` pack cannot be loaded.
  */
-export function legacyToStore({ progress, section }: LegacyStore): unknown {
+export async function legacyToStore({ progress, section }: LegacyStore): Promise<unknown> {
   if (section !== null) saveLegacySection(section);
   if (typeof progress !== "object" || progress === null) return null;
   const legacy = progress as Record<string, unknown>;
   if (!LEGACY_FIELDS.some((f) => f in legacy)) return null;
 
-  const ja = getPack("ja");
-  const lookup = legacyKeyLookup();
+  const ja = await loadPack("ja");
+  const lookup = legacyKeyLookup(ja);
   const { mode, index, hidden, custom, englishFirst, playbackRate } = legacy;
 
   // A deck that survived keeps its place; kana (`hiragana`, `katakana`,

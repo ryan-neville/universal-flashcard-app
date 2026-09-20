@@ -3,10 +3,11 @@
 import { Suspense, useState, useCallback, useEffect, useMemo, useRef } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { Flashcard as FlashcardType } from "./data/flashcards";
-import { isLangId, languageName, type LangId } from "./data/languages";
-import { getPack, resolveCards } from "./data/packs";
+import { getLanguage, isLangId, languageName, type LangId } from "./data/languages";
+import { resolveCards } from "./data/packs";
 import AppLink from "./components/AppLink";
 import Flashcard from "./components/Flashcard";
+import PackStatus from "./components/PackStatus";
 import ControlsMenu from "./components/ControlsMenu";
 import {
   cardKey,
@@ -21,6 +22,7 @@ import {
   type Mode,
 } from "./lib/progress";
 import { stop as stopSpeech } from "./lib/speech";
+import { usePack, useReconcileProgress } from "./lib/usePack";
 
 /** A random permutation of `0..length - 1`. */
 function shuffledOrder(length: number): number[] {
@@ -39,7 +41,10 @@ function FlashcardsView() {
   const { lang, mode, index, order, hidden, custom, englishFirst, script } = useActiveProgress();
   const [seed, setSeed] = useState(0);
 
-  const pack = getPack(lang);
+  // The language's cards arrive with its pack, fetched the first time the
+  // language is shown. `pack` is null until then.
+  const { pack, failed } = usePack(lang);
+  useReconcileProgress(pack);
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -72,47 +77,60 @@ function FlashcardsView() {
     [searchParams, pathname, router],
   );
 
-  // A bookmarked or shared `?lang=` / `?deck=` URL switches to that language and
-  // deck. This is the only place that adopts a URL value INTO storage; every
-  // place that changes them the other way goes through setUrl, which pre-marks
-  // the values as synced so this effect never re-examines its own writes.
-  // getSnapshot() is read fresh rather than trusting the values this component
-  // was passed, since those can still be the pre-hydration defaults for a render
-  // or two. The language is adopted first, so a `deck` that only exists in it is
-  // judged against it. An invalid `lang` or `deck` is ignored.
+  // A bookmarked or shared `?lang=` URL switches to that language. This is the
+  // only place that adopts a URL language INTO storage; every place that changes
+  // it the other way goes through setUrl, which pre-marks the value as synced so
+  // this effect never re-examines its own writes. getSnapshot() is read fresh
+  // rather than trusting the values this component was passed, since those can
+  // still be the pre-hydration defaults for a render or two. An invalid `lang` is
+  // ignored.
   useEffect(() => {
-    let active = getSnapshot().lang;
     if (urlLang && urlLang !== syncedUrlLang.current) {
       syncedUrlLang.current = urlLang;
-      if (urlLang !== active) {
+      if (urlLang !== getSnapshot().lang) {
         stopSpeech();
         setLanguage(urlLang);
-        active = urlLang;
       }
     }
-    if (urlDeck && isMode(urlDeck, active) && urlDeck !== syncedUrlDeck.current) {
+  }, [urlLang]);
+
+  // A bookmarked or shared `?deck=` URL switches to that deck, likewise the only
+  // place one is adopted into storage. Whether a deck exists is a question for
+  // its language's pack, which loads on demand — so this waits for the pack of
+  // the language in use, and for the URL's own language to have been adopted (a
+  // deck that only exists in it would otherwise be judged against the old one).
+  // An invalid `deck` is ignored.
+  useEffect(() => {
+    if (!pack) return;
+    const snap = getSnapshot();
+    if (pack.lang !== snap.lang || (urlLang !== null && urlLang !== snap.lang)) return;
+    if (urlDeck && isMode(urlDeck, pack) && urlDeck !== syncedUrlDeck.current) {
       syncedUrlDeck.current = urlDeck;
-      if (urlDeck !== getSnapshot().mode) {
+      if (urlDeck !== snap.mode) {
         saveProgress({ mode: urlDeck, index: 0, order: null });
       }
     }
-  }, [urlLang, urlDeck]);
+  }, [pack, urlLang, urlDeck]);
 
   // A bare URL — no `lang` or `deck` at all, or one that is not valid (a fresh
   // mount, e.g. navigating over from the Phrasebook) — gets both filled in from
-  // the actual stored state. Built from the live pathname (never a hardcoded "/")
-  // since the app can be mounted under a subpath — see AppLink's mountPath.
+  // the actual stored state. A URL with both is only judged once the pack that
+  // can say whether its deck exists has loaded; until then it is left alone.
+  // Built from the live pathname (never a hardcoded "/") since the app can be
+  // mounted under a subpath — see AppLink's mountPath.
   useEffect(() => {
     const snap = getSnapshot();
-    if (urlLang !== null && urlDeck !== null && isMode(urlDeck, snap.lang)) return;
+    if (urlLang !== null && urlDeck !== null) {
+      if (!pack || pack.lang !== snap.lang || isMode(urlDeck, pack)) return;
+    }
     setUrl(snap.lang, snap.mode);
-  }, [urlLang, urlDeck, setUrl]);
+  }, [pack, urlLang, urlDeck, setUrl]);
 
-  const customCards = useMemo(() => resolveCards(pack, custom), [pack, custom]);
+  const customCards = useMemo(() => (pack ? resolveCards(pack, custom) : []), [pack, custom]);
 
   const baseCards = useMemo(() => {
     if (mode === "custom") return customCards;
-    return pack.deckById.get(mode)?.cards ?? [];
+    return pack?.deckById.get(mode)?.cards ?? [];
   }, [pack, mode, customCards]);
 
   const hiddenKeys = useMemo(() => new Set(hidden), [hidden]);
@@ -224,9 +242,10 @@ function FlashcardsView() {
       <div className="text-center">
         <h1 className="text-3xl font-bold text-white tracking-tight mb-1">Universal Flashcards</h1>
         <p className="text-white/50 text-sm">
-          {languageName(pack.language)}
-          {" · "}
-          {mode === "custom" ? "Your custom list" : (pack.deckById.get(mode)?.subtitle ?? "Practice")}
+          {languageName(getLanguage(lang))}
+          {pack && " · "}
+          {pack &&
+            (mode === "custom" ? "Your custom list" : (pack.deckById.get(mode)?.subtitle ?? "Practice"))}
         </p>
       </div>
 
@@ -251,14 +270,17 @@ function FlashcardsView() {
         englishFirst={englishFirst}
         onToggleEnglishFirst={handleToggleEnglishFirst}
         hiddenCards={hiddenInDeck}
-        otherHiddenCount={hidden.length - hiddenInDeck.length}
+        otherHiddenCount={pack ? hidden.length - hiddenInDeck.length : 0}
         onUnhide={handleUnhide}
         onUnhideAll={handleUnhideDeck}
       />
-      {card ? (
+      {!pack ? (
+        <PackStatus lang={lang} failed={failed} />
+      ) : card ? (
         <Flashcard
           key={`${lang}-${mode}-${card.id}-${cardIndex}-${seed}`}
           card={card}
+          pack={pack}
           script={script}
           current={cardIndex + 1}
           total={deck.length}
