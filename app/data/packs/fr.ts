@@ -192,7 +192,11 @@ export const fr = definePack({
     "everyday.is-ok": ["C'est bon?", "seh BOHN"],
     "everyday.its-ok": ["Pas de problème", "pah duh praw-BLEHM"],
     "everyday.one-moment": ["Un instant, s'il vous plaît", "uhn an-stahn seel voo PLEH"],
-    "everyday.understood": ["J'ai compris", "zhay kohn-PREE"],
+    "everyday.understood": [
+      "J'ai compris",
+      "zhay kohn-PREE",
+      "“I got it”. The plain present-tense “I understand” is “Je comprends” (zhuh kohn-PRAHN)",
+    ],
     "everyday.slowly": ["Plus lentement, s'il vous plaît", "plew lahnt-mahn seel voo PLEH"],
     "everyday.say-again": ["Pouvez-vous répéter?", "poo-vay voo ray-pay-TAY"],
     "everyday.beautiful": ["C'est très beau", "seh treh BOH"],
