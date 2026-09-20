@@ -100,7 +100,11 @@ export const es = definePack({
     ],
     "dining.hot": ["Caliente", "kah-LYEHN-teh"],
     "dining.cold": ["Frío", "FREE-oh"],
-    "dining.service-included": ["¿Incluye la propina?", "een-KLOO-yeh lah proh-PEE-nah"],
+    "dining.service-included": [
+      "¿Incluye la propina?",
+      "een-KLOO-yeh lah proh-PEE-nah",
+      "Literally “Is the tip included?” — in Mexico “la propina” (proh-PEE-nah) is the usual word for the service charge",
+    ],
 
     // Shopping
     "shopping.how-much": ["¿Cuánto cuesta?", "KWAHN-toh KWEHS-tah"],
