@@ -47,7 +47,7 @@ export interface ProgressStore {
   playbackRate: number;
   /**
    * Which script to show for a language that has several (Simplified or
-   * Traditional Mandarin). Empty means the language's first script.
+   * Traditional Mandarin, Cyrillic or Latin Serbian). Empty means the language's first script.
    */
   script: string;
   byLang: Partial<Record<LangId, LangProgress>>;

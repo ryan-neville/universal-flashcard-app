@@ -177,3 +177,118 @@ Ukrainian (uk-UA), polite *ви* form. The card is masculine and `detail` gives 
 
 - **Stress:** the stressed syllable in capitals. Unlike Russian, Ukrainian does not reduce its vowels: an unstressed *о* stays `oh`.
 - `h` is *г* (a soft "h") and `g` is *ґ*; `ih` is *и*, `ee` is *і*, `yee` is *ї*, `yeh` is *є*. `kh zh sh shch ch ts` are as in Russian, and a consonant followed by `y` is soft.
+
+## Czech (`cs`)
+
+Czech (cs-CZ), polite *vy* form.
+
+- **Stress:** always the first syllable of a word, in capitals. Small function words (prepositions, *se*, *si*, *jsem*) stay lowercase. A long vowel (*á é í ó ú ů ý*) is longer, not stressed.
+- `rzh` is *ř* (a rolled r and a "zh" at once); `ch sh zh ts` are *č, š, ž, c*; `kh` is *ch*. `ty dy ny` are *ť, ď, ň*, and *ti, di, ni* and *ě* after *t, d, n* are soft the same way (`tyeh`, `dyih`); *mě* is `mnyeh`.
+- `ee` is *í / ý*, `ih` is short *i / y*; `oh` is *o* and *ou*; `oo` is *u, ú, ů*; `ahy ay ow` are *aj, ej, au*.
+
+## Hungarian (`hu`)
+
+Hungarian (hu-HU), polite third-person register (*Beszél angolul?*, *Hívjon mentőt*) with *kérem / kérek*.
+
+- **Stress:** always the first syllable of a word, in capitals; the articles *a / az* stay lowercase.
+- `aw` is *a* (like British "hot") and `ah` is *á*; `eh` is *e* and `ay` is *é*; `ur` is *ö / ő* (British "fur", no r) and `ew` is *ü / ű*.
+- `sh` is *s* and `s` is *sz*; `ch zh ts` are *cs, zs, c*; `dy ty ny` are *gy, ty, ny*; `y` is *j* and *ly*. A doubled letter or long vowel is held longer.
+- A place name in a blank takes a case ending (*Budapestre*, *Londonból*); the card leaves the blank bare and says so in `detail`.
+
+## Romanian (`ro`)
+
+Romanian (ro-RO), polite *dumneavoastră* form (*Aveți…?*, *vă rog*).
+
+- **Stress:** the stressed syllable of every word of two or more syllables, in capitals; it moves from word to word.
+- `uh` is *ă*; `ih` is *â / î* (a closed "i", like the "i" in British "roses"); `sh ts` are *ș, ț*.
+- `ch` is *c* before e/i; `k` is *c* before a/o/u and *ch*; `j` is *g* before e/i; `zh` is *j*; `g` is *gh* before e/i.
+- `yah wah yeh` are *ea / ia, oa, ie*; a final *-i* is barely heard (`-tsee` said lightly).
+
+## Croatian (`hr`)
+
+Croatian (hr-HR), ijekavian, polite *vi* form, with Croatian vocabulary (*kolodvor, zračna luka, liječnik, tisuća*).
+
+- **Stress:** the stressed syllable of every word of two or more syllables, in capitals. Croatian stress is a pitch accent that never falls on the last syllable; the respelling marks the louder syllable and is the least certain part.
+- `ch` is *č* and *ć*; `j` is *đ* and *dž*; `zh sh ts` are *ž, š, c*; `y` is *j*; `ny ly` are *nj, lj*; `yeh` is *je* and *ije* (`LYEH-voh` for *lijevo*).
+- A syllabic *r* is written `ur` (`HUR-vaht-skee`, `PURT-lyah-gah`); `h` is light.
+
+## Portuguese, Portugal (`pt-pt`)
+
+European Portuguese (pt-PT), polite forms (the verb alone, or *o senhor / a senhora*), with Portugal vocabulary (*comboio, autocarro, bilhete, ementa, casa de banho, pequeno-almoço, sumo, palavra-passe, cartão*). The Portuguese section above holds except where it turns on Brazilian sounds.
+
+- **Stress:** as for Spanish. European Portuguese swallows its unstressed vowels: a final *-e* is nearly silent and left out (`TAHRD`, `KAYNT`), an unstressed *a* is `uh`, and an unstressed *o* and *u* are `oo`.
+- *d* and *t* never turn into `j` and `ch` before "ee"; a syllable-final *s* is `sh` (`DOYSH`, `shTAH`); *x* and *ch* are `sh`; `zh` is *j*, and *g* before e/i.
+- `rr` is the throaty r at the start of a word and for *rr*. Nasal vowels are `own ayn een ohn oom ahn`.
+
+## Catalan (`ca`)
+
+Central Catalan (ca-ES), polite *vostè* forms (*Parla anglès?*, *Pot repetir?*).
+
+- **Stress:** the stressed syllable of every word of two or more syllables, in capitals. An unstressed *a* or *e* is `uh` and an unstressed *o* is `oo`.
+- `eh` is *è* and `ay` is a closed *é*; `oh` is *o / ó / ò*. `ly ny` are *ll, ny*; `sh` is *x*; `zh` is *j* and *g* before e/i; `ch` is *tx* and final *-ig*; `z` is *s* between vowels.
+- A final *r* is silent in speech and left out (`muhn-ZHAH`).
+
+## Bulgarian (`bg`)
+
+Bulgarian (bg-BG), Cyrillic script, polite *Вие* form. The "Да" card says that Bulgarians shake the head for yes.
+
+- **Stress:** the stressed syllable of every word of two or more syllables, in capitals; it moves from word to word and is the least certain part of the respelling. Unstressed vowels weaken in speech but are written in full.
+- `uh` is *ъ* (a short, deep "uh"); `zh sh sht ch ts kh` are *ж, ш, щ, ч, ц, х*; `yah yoo` are *я, ю*, and a consonant before them is soft (`MOH-lyah`).
+
+## Serbian (`sr`)
+
+Serbian (sr-RS), ekavian, polite *Ви* form, with Serbian vocabulary (*voz, karta, apoteka, pasoš, kafa, hiljada*). The Croatian section above holds for the sounds; the differences are these.
+
+- **Two scripts.** The card text is Cyrillic and `textAlt.latn` is Latin (*љ → lj, њ → nj, џ → dž*); the Script control switches between them, and both share one clip, since the voice reads Cyrillic. "Tax free" is Latin in both, as on shop signs.
+- `eh` is *е* where Croatian says `yeh` (*lepo* `LEH-poh`, not *lijepo*); the syllabic *р* is `ur` (`SURP-skee`).
+
+## Slovak (`sk`)
+
+Slovak (sk-SK), polite *vy* form, with Slovak words (*ďakujem, lístok, kde sú*), not the Czech ones.
+
+- **Stress:** always the first syllable of a word, in capitals; small function words stay lowercase.
+- As for Czech, except: `ty dy ny ly` are *ť, ď, ň, ľ* (and *ti, di, ni, li*); `woh` is *ô* (`STWOHL`); `eh` is *ä*; `yah yeh yoo` are *ia, ie, iu*.
+
+## Slovenian (`sl`)
+
+Slovenian (sl-SI), polite *vi* form. Slovenian has a dual: "za dva" (two) is not "za tri" (three).
+
+- **Stress:** the stressed syllable of every word of two or more syllables, in capitals; it moves from word to word and is the least certain part.
+- `ch sh zh ts` are *č, š, ž, c*; `y` is *j*; `ly ny` are *lj, nj*; `kh` is *h*; `ur` is a syllabic *r* (`PURT-lyah-gah`, `UR-deh-cheh`).
+
+## Lithuanian (`lt`)
+
+Lithuanian (lt-LT), polite *jūs* form. Nouns change their ending with the case; a blank that needs one is left bare and `detail` says which.
+
+- **Stress:** the stressed syllable of every word of two or more syllables, in capitals. It is a pitch accent that can fall on any syllable and moves as a word changes: the least certain part of the respelling.
+- `ch sh zh ts` are *č, š, ž, c*; `y` is *j* and softens a consonant (`KYEHK`); `ee` is *y* and *į*; `ih` is a short *i*; `ay` is *ė*; a long *ą*, *ū* and *ų* are `ah` and `oo`; `yeh` is *ie* and `woh` is *uo*.
+
+## Latvian (`lv`)
+
+Latvian (lv-LV), polite *jūs* form.
+
+- **Stress:** always the first syllable of a word, in capitals; prepositions stay lowercase. A long vowel (*ā ē ī ū*) is longer, not stressed.
+- `ch sh zh ts dz j` are *č, š, ž, c, dz, dž*; `ty dy ly ny` are *ķ, ģ, ļ, ņ*; `ah ay ee oo` are *ā, ē, ī, ū*; `yeh` is *ie*; a native *o* is often `woh`.
+
+## Estonian (`et`)
+
+Estonian (et-EE), polite plural *te* form. Estonian has no grammatical gender, and three lengths of sound that the respelling cannot show: a double letter is simply held longer.
+
+- **Stress:** the first syllable of a word, in capitals; small function words (*kas, ma, te, mis*) stay lowercase.
+- `ae` is *ä* (the a of "cat"); `uh` is *õ* (an unrounded "uh", tongue back); `ur` is *ö* and `ew` is *ü*; `sh zh ch` are *š, ž, tš*; `y` is *j*.
+
+## Icelandic (`is`)
+
+Icelandic (is-IS). There is no formal "you": the pack uses *þú* for one person and *þið* for staff. Iceland has no railway, so the train cards say so.
+
+- **Stress:** always the first syllable of a word, in capitals.
+- `th` is *þ* (as in "thin") and `dh` is *ð* (as in "this"); `ow oh oo ee` are *á, ó, ú, í / ý*; `eye` (`KYE-rahr`) is *æ*; `ay yeh` are *ei / ey* and *é*; `uy` is *au*; `ur` is *ö* and `ew` a short *u*; `tl` is *ll* after a vowel; `kv` is *hv*.
+- A doubled *p, t, k* is said with a puff of breath before it, which the respelling does not show.
+
+## Irish (`ga`)
+
+Standard written Irish (Gaeilge), addressing one person as *tú* and staff as *sibh / agaibh*. Irish has no plain "yes" or "no": the cards for those explain *tá / níl*. The start of a word changes after certain words (lenition and eclipsis), so *dhuine, bheirt, an bhfuil* look different from their dictionary forms.
+
+- **Stress:** the first syllable of nearly every word here, in capitals; small function words stay lowercase.
+- The respelling is the roughest of any pack: Irish spelling hides most of its sounds, dialects differ (Connacht, Munster, Ulster), and English has no letters for several of them. It follows a Connacht-leaning pronunciation.
+- `kh` is *ch*; `w` / `v` are *bh / mh* before a broad / slender vowel; a slender *t* is `ch` and a slender *d* is `j` (`SLAWN-chuh`, `JEER-ukh`); `aw ay ee oh oo` are *á, é, í, ó, ú*; `uh` fills most unstressed syllables.

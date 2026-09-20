@@ -119,4 +119,79 @@ export const packLoaders: Record<LangId, () => Promise<LanguageSource>> = {
       data: p.uk,
       clips: a.audioClips,
     })),
+  cs: () =>
+    Promise.all([import("./cs.ts"), import("../audio/cs.ts")]).then(([p, a]) => ({
+      data: p.cs,
+      clips: a.audioClips,
+    })),
+  hu: () =>
+    Promise.all([import("./hu.ts"), import("../audio/hu.ts")]).then(([p, a]) => ({
+      data: p.hu,
+      clips: a.audioClips,
+    })),
+  ro: () =>
+    Promise.all([import("./ro.ts"), import("../audio/ro.ts")]).then(([p, a]) => ({
+      data: p.ro,
+      clips: a.audioClips,
+    })),
+  hr: () =>
+    Promise.all([import("./hr.ts"), import("../audio/hr.ts")]).then(([p, a]) => ({
+      data: p.hr,
+      clips: a.audioClips,
+    })),
+  "pt-pt": () =>
+    Promise.all([import("./pt-pt.ts"), import("../audio/pt-pt.ts")]).then(([p, a]) => ({
+      data: p.ptPt,
+      clips: a.audioClips,
+    })),
+  ca: () =>
+    Promise.all([import("./ca.ts"), import("../audio/ca.ts")]).then(([p, a]) => ({
+      data: p.ca,
+      clips: a.audioClips,
+    })),
+  bg: () =>
+    Promise.all([import("./bg.ts"), import("../audio/bg.ts")]).then(([p, a]) => ({
+      data: p.bg,
+      clips: a.audioClips,
+    })),
+  sr: () =>
+    Promise.all([import("./sr.ts"), import("../audio/sr.ts")]).then(([p, a]) => ({
+      data: p.sr,
+      clips: a.audioClips,
+    })),
+  sk: () =>
+    Promise.all([import("./sk.ts"), import("../audio/sk.ts")]).then(([p, a]) => ({
+      data: p.sk,
+      clips: a.audioClips,
+    })),
+  sl: () =>
+    Promise.all([import("./sl.ts"), import("../audio/sl.ts")]).then(([p, a]) => ({
+      data: p.sl,
+      clips: a.audioClips,
+    })),
+  lt: () =>
+    Promise.all([import("./lt.ts"), import("../audio/lt.ts")]).then(([p, a]) => ({
+      data: p.lt,
+      clips: a.audioClips,
+    })),
+  lv: () =>
+    Promise.all([import("./lv.ts"), import("../audio/lv.ts")]).then(([p, a]) => ({
+      data: p.lv,
+      clips: a.audioClips,
+    })),
+  et: () =>
+    Promise.all([import("./et.ts"), import("../audio/et.ts")]).then(([p, a]) => ({
+      data: p.et,
+      clips: a.audioClips,
+    })),
+  is: () =>
+    Promise.all([import("./is.ts"), import("../audio/is.ts")]).then(([p, a]) => ({
+      data: p.is,
+      clips: a.audioClips,
+    })),
+  ga: () =>
+    Promise.all([import("./ga.ts"), import("../audio/ga.ts")]).then(([p, a]) => ({
+      data: p.ga,
+      clips: a.audioClips,
+    })),
 };

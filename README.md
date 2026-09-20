@@ -1,6 +1,6 @@
 # Universal Flashcards
 
-An interactive flashcard and travel-phrasebook app for learning a handful of phrases in twenty language packs: French, Québécois French, Spanish (Latin American), Spanish (Spain), Italian, Arabic (Modern Standard), Portuguese (Brazilian), Mandarin (Simplified or Traditional), Japanese, German, Dutch, Greek, Polish, Russian, Swedish, Norwegian (Bokmål), Danish, Finnish, Turkish and Ukrainian. It is built to [docs/universal-flashcards-features.md](docs/universal-flashcards-features.md).
+An interactive flashcard and travel-phrasebook app for learning a handful of phrases in thirty-five language packs, from French and Japanese to Estonian and Irish (the [full list](#supported-languages) is below). It is built to [docs/universal-flashcards-features.md](docs/universal-flashcards-features.md).
 
 > **The translations and respellings are Claude-drafted and have not been reviewed by native speakers.** Each language's `reviewed` flag in the registry is `false`. Do not rely on them, especially the Emergencies & Health phrases, for anything that matters.
 
@@ -12,6 +12,7 @@ An interactive flashcard and travel-phrasebook app for learning a handful of phr
 - **English-style pronunciation** under every card ("bohn-ZHOOR"), with a per-language pronunciation key behind a "?" button; Mandarin also shows pinyin with tone marks
 - **Right-to-left Arabic** — text, rows and the `___` blanks lay out correctly right to left, while the pronunciation and English stay left to right
 - **Mandarin scripts and characters** — a Simplified / Traditional toggle that swaps every card instantly (both play the same clip), plus a Characters group with Essential Hanzi (67 signs, numbers and menu characters) and Zhuyin (Bopomofo)
+- **Serbian in Cyrillic or Latin** — the same Script control switches every Serbian card between the two scripts; both play the one clip, which the voice reads from the Cyrillic
 - **Québécois French** — its own pack (`?lang=fr-ca`, voice `fr-CA-SylvieNeural`): all 143 concepts in Québec wording (*bienvenue*, *arrêt d'autobus*, *liqueur*, *déjeuner* for breakfast), with the Québec t/d hiss (`ts`, `dz`) in the respelling, plus a Local Life group of three decks — Québécois Speech, Getting By in Québec and Québec Food & Treats
 - **Bundled audio** — every card has a pre-rendered native-voice clip, so pronunciation works in Firefox and on machines with no speech pack installed
 - **Dedicated Phrasebook page** — browse and search a language's sections by English, pronunciation or the language itself; accent-insensitive
@@ -19,6 +20,48 @@ An interactive flashcard and travel-phrasebook app for learning a handful of phr
 - **English-first toggle**, **3D flip animation**, **swipe navigation**, **shuffle**, progress indicator
 - **Import / export** of settings, including the export from the earlier Japanese-only version of this app
 - **Migration** — a user of the Japanese-only app keeps their starred and hidden cards, which move under Japanese on first load (the old data is left in place)
+
+## Supported languages
+
+Thirty-five language packs, each covering all 143 shared concepts and each with its own bundled audio. The **Code** is the `?lang=` value and the audio folder name. The registry, [`app/data/languages.ts`](app/data/languages.ts), is the source of truth for this list.
+
+| Language | Native name | Code | Notes |
+|---|---|---|---|
+| French | Français | `fr` | France |
+| French (Québécois) | Français (Québec) | `fr-ca` | Québec wording, plus three Local Life decks |
+| Spanish (Latin American) | Español (Latinoamérica) | `es` | |
+| Spanish (Spain) | Español (España) | `es-es` | |
+| Italian | Italiano | `it` | |
+| Portuguese (Brazilian) | Português (Brasil) | `pt` | |
+| Portuguese (Portugal) | Português (Portugal) | `pt-pt` | |
+| German | Deutsch | `de` | |
+| Dutch | Nederlands | `nl` | |
+| Swedish | Svenska | `sv` | |
+| Norwegian (Bokmål) | Norsk (bokmål) | `no` | |
+| Danish | Dansk | `da` | |
+| Finnish | Suomi | `fi` | |
+| Icelandic | Íslenska | `is` | |
+| Irish | Gaeilge | `ga` | |
+| Catalan | Català | `ca` | |
+| Greek | Ελληνικά | `el` | |
+| Polish | Polski | `pl` | |
+| Czech | Čeština | `cs` | |
+| Slovak | Slovenčina | `sk` | |
+| Slovenian | Slovenščina | `sl` | |
+| Croatian | Hrvatski | `hr` | |
+| Serbian | Српски | `sr` | Cyrillic or Latin script toggle |
+| Bulgarian | Български | `bg` | |
+| Romanian | Română | `ro` | |
+| Hungarian | Magyar | `hu` | |
+| Lithuanian | Lietuvių | `lt` | |
+| Latvian | Latviešu | `lv` | |
+| Estonian | Eesti | `et` | |
+| Russian | Русский | `ru` | |
+| Ukrainian | Українська | `uk` | |
+| Turkish | Türkçe | `tr` | |
+| Arabic (Modern Standard) | العربية | `ar` | Right to left |
+| Mandarin | 中文 | `zh` | Simplified or Traditional toggle, pinyin, plus a Characters group |
+| Japanese | 日本語 | `ja` | |
 
 ## Tech Stack
 
@@ -92,7 +135,7 @@ app/
     migrate.ts          # One-off import of the Japanese-only app's storage
     section.ts          # Persists the active Phrasebook section, per language
     search.ts           # English / pronunciation / native-text query matching
-    script.ts           # Script selection helpers (Simplified / Traditional)
+    script.ts           # Script selection helpers (Simplified / Traditional, Cyrillic / Latin)
     speech.ts           # Clip playback, and the Web Speech fallback
     usePack.ts          # usePack(lang): a language's pack, loaded on demand
 scripts/
@@ -146,7 +189,7 @@ The generator is a network call to Microsoft's TTS endpoint at authoring time; t
 | `--prune` | Delete clips no card references — they are listed first. |
 | `--dry-run` | No network: report what would render, and write the manifest for the clips on disk. |
 
-Clips are named by a hash of what is spoken, so an unchanged card never re-renders. A card's spoken text is its `speak` field if it has one, otherwise its `text`; every displayed form of it (Traditional as well as Simplified Chinese) maps to the same clip.
+Clips are named by a hash of what is spoken, so an unchanged card never re-renders. A card's spoken text is its `speak` field if it has one, otherwise its `text`; every displayed form of it (Traditional as well as Simplified Chinese, Latin as well as Cyrillic Serbian) maps to the same clip.
 
 ### Checks
 
@@ -166,8 +209,8 @@ Measured as gzipped client JS (`.next/static/chunks`; "first load" is the script
 
 | | Before (all eight packs bundled) | After (on demand) |
 |---|---|---|
-| First load, `/` | 248.3 KB | 198.4 KB |
-| First load, `/phrasebook` | 259.9 KB | 209.9 KB |
+| First load, `/` | 248.3 KB | 198.4 KB (201.8 with 35 languages registered) |
+| First load, `/phrasebook` | 259.9 KB | 209.9 KB (213.2 with 35 languages registered) |
 | One language, fetched when opened | already in the above | about 6–7 KB (Québécois 10.7, Mandarin 12.5) |
 
 Re-measure after adding a language: a new pack should appear as chunks of its own and not in either first-load figure.

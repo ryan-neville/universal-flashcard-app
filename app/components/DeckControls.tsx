@@ -50,7 +50,7 @@ export default function DeckControls({
 
       <DeckSelector lang={lang} mode={mode} onChange={onModeChange} customCount={customCount} />
 
-      {/* Only a language with more than one script (Mandarin) has anything to choose. */}
+      {/* Only a language with more than one script (Mandarin, Serbian) has anything to choose. */}
       {scripts && scripts.length > 1 && (
         <div className="flex items-center gap-3 min-h-[44px] text-sm text-white/70">
           <label htmlFor="script" className="shrink-0">
