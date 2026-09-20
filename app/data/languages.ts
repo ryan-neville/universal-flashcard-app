@@ -53,6 +53,19 @@ export const languages = [
     reviewed: false,
   },
   {
+    id: "fr-ca",
+    name: "French",
+    nativeName: "Français (Québec)",
+    variant: "Québécois",
+    bcp47: "fr-CA",
+    dir: "ltr",
+    // Same primary subtag as "fr" on purpose: Web Speech reports Québec voices as
+    // "fr-CA", and any French voice is a better fallback than none.
+    speech: { lang: "fr-CA", match: /^fr([-_]|$)/i },
+    tts: { voice: "fr-CA-SylvieNeural", rate: "-15%" },
+    reviewed: false,
+  },
+  {
     id: "es",
     name: "Spanish",
     nativeName: "Español (Latinoamérica)",
